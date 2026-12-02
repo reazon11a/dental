@@ -65,11 +65,11 @@ export const TREATMENTS = [
     id: 'general-dentistry',
     title: 'General Dentistry',
     shortDescription:
-      'Thorough oral examinations, digital X-rays, tooth-colored fillings, and preventive guidance for every stage of life.',
+      'Checkups, digital X-rays, and tooth-colored fillings for everyday oral health.',
     fullDescription:
       'Routine checkups are the foundation of lasting oral health. We take time to examine your teeth, gums, and bite carefully using low-radiation digital imaging, catching small concerns early and building a clear, conservative care plan.',
     highlights: [
-      'Comprehensive oral exams & digital diagnostics',
+      'Comprehensive exams and digital diagnostics',
       'Natural-looking composite fillings',
       'Personalized preventive hygiene guidance',
     ],
@@ -82,7 +82,7 @@ export const TREATMENTS = [
     id: 'teeth-whitening',
     title: 'Teeth Whitening',
     shortDescription:
-      'Safe, enamel-friendly brightening treatments calibrated to lift surface stains without unnecessary sensitivity.',
+      'Professional whitening tailored to your smile and sensitivity.',
     fullDescription:
       'Whether preparing for a milestone or refreshing your everyday confidence, our dentist-supervised whitening systems are tailored to your natural tooth shade and sensitivity profile for even, predictable results.',
     highlights: [
@@ -99,7 +99,7 @@ export const TREATMENTS = [
     id: 'dental-implants',
     title: 'Dental Implants',
     shortDescription:
-      'Biocompatible titanium and ceramic restorations engineered to restore natural chewing comfort and stability.',
+      'Stable, natural-looking tooth replacement planned with 3D imaging.',
     fullDescription:
       'Missing teeth can affect both comfort and jaw alignment. Using 3D CBCT planning, we guide implant placement with high precision so your final custom crown integrates seamlessly with surrounding teeth.',
     highlights: [
@@ -116,7 +116,7 @@ export const TREATMENTS = [
     id: 'root-canal-treatment',
     title: 'Root Canal Treatment',
     shortDescription:
-      'Gentle endodontic therapy designed to relieve discomfort, eliminate infection, and preserve your natural tooth.',
+      'Relieve infection and preserve your natural tooth with gentle care.',
     fullDescription:
       'Modern root canal care feels much like a routine filling. With effective local anesthesia, magnification, and thorough disinfection, we calm inflamed tissue and protect the tooth for years to come.',
     highlights: [
@@ -133,7 +133,7 @@ export const TREATMENTS = [
     id: 'orthodontics-and-braces',
     title: 'Orthodontics and Braces',
     shortDescription:
-      'Clear aligners and modern ceramic or metal braces to gently align teeth and balance your bite.',
+      'Clear aligners and braces to improve alignment and bite.',
     fullDescription:
       'Well-aligned teeth are easier to clean and place less strain on your jaw. We offer discreet clear aligners alongside streamlined fixed braces, mapped with digital scans instead of messy putty impressions.',
     highlights: [
@@ -150,7 +150,7 @@ export const TREATMENTS = [
     id: 'cosmetic-dentistry',
     title: 'Cosmetic Dentistry',
     shortDescription:
-      'Minimally invasive veneers, composite bonding, and smile refinements crafted for subtle, natural harmony.',
+      'Subtle veneers and bonding for a balanced, natural-looking smile.',
     fullDescription:
       'Great cosmetic dentistry never looks artificial. We evaluate facial proportions, tooth texture, and shade nuances to refine chipped edges, gaps, or uneven contours while preserving healthy enamel.',
     highlights: [
@@ -167,7 +167,7 @@ export const TREATMENTS = [
     id: 'dental-cleaning-and-scaling',
     title: 'Dental Cleaning and Scaling',
     shortDescription:
-      'Gentle ultrasonic scaling and polishing to remove plaque, tartar, and surface staining while protecting gums.',
+      'Comfortable cleanings to remove plaque and support gum health.',
     fullDescription:
       'Our hygienists pair warm-water ultrasonic instruments with careful hand scaling to clean along and beneath the gumline comfortably, keeping inflammation away and leaving teeth feeling smooth.',
     highlights: [
@@ -184,7 +184,7 @@ export const TREATMENTS = [
     id: 'tooth-extraction',
     title: 'Tooth Extraction',
     shortDescription:
-      'Careful, atraumatic extractions—including wisdom teeth—with attentive pain management and clear recovery care.',
+      'Gentle tooth and wisdom-tooth removal with clear aftercare.',
     fullDescription:
       'When a tooth cannot be saved or wisdom teeth threaten neighboring roots, we plan each extraction with 3D imaging and gentle techniques designed to minimize tissue trauma and support smooth healing.',
     highlights: [
@@ -204,35 +204,35 @@ export const WHY_CHOOSE_US = [
     id: 'patient-first',
     title: 'Patient-first approach',
     description:
-      'We listen before we examine. Every visit begins with your comfort, goals, and questions at the center.',
+      'We listen first and tailor each visit to your needs.',
     icon: 'HeartHandshake',
   },
   {
     id: 'modern-equipment',
     title: 'Modern equipment',
     description:
-      'Digital intraoral scanners and low-dose 3D imaging replace guesswork and uncomfortable traditional impressions.',
+      'Digital scans and low-dose imaging support precise planning.',
     icon: 'Cpu',
   },
   {
     id: 'hygiene',
     title: 'Hygiene and sterilization',
     description:
-      'Hospital-grade autoclave sterilization, single-use disposables, and clean-air filtration protect every patient.',
+      'Careful sterilization and hygiene protocols guide every visit.',
     icon: 'ShieldCheck',
   },
   {
     id: 'transparency',
     title: 'Transparent communication',
     description:
-      'Clear treatment options, visual X-ray walkthroughs, and upfront fee estimates with zero surprise recommendations.',
+      'Understand your options, images, and expected costs.',
     icon: 'MessageSquareText',
   },
   {
     id: 'comfort',
     title: 'Comfortable treatment experience',
     description:
-      'Warm lighting, unhurried pacing, and gentle numbing techniques help even anxious patients relax.',
+      'A calm pace and gentle care help you feel at ease.',
     icon: 'Feather',
   },
 ];
@@ -241,7 +241,7 @@ export const WHY_CHOOSE_US = [
 export const DENTISTS = [
   {
     id: 'dentist-1',
-    name: 'Dr. Elena Rostova',
+    name: 'Nurse Prajina',
     designation: 'Lead General & Cosmetic Dentist',
     qualifications: '[Placeholder: DDS, University Dental School]',
     specialization: 'Preventive Care, Minimal-Prep Veneers & Restorative Dentistry',
@@ -251,7 +251,7 @@ export const DENTISTS = [
   },
   {
     id: 'dentist-2',
-    name: 'Dr. Aarav Mehta',
+    name: 'Dr. sudarsan',
     designation: 'Implant & Endodontic Clinician',
     qualifications: '[Placeholder: DMD, Residency in Oral Surgery & Endodontics]',
     specialization: 'Dental Implants, Root Canal Therapy & Gentle Extractions',
@@ -261,7 +261,7 @@ export const DENTISTS = [
   },
   {
     id: 'dentist-3',
-    name: 'Dr. Claire Alvarez',
+    name: 'Dr. Praju',
     designation: 'Orthodontics & Preventive Specialist',
     qualifications: '[Placeholder: DDS, MS in Orthodontics]',
     specialization: 'Clear Aligners, Ceramic Braces & Bite Harmony',
@@ -277,21 +277,21 @@ export const TESTIMONIALS = [
     id: 'testimonial-1',
     quote:
       'From the quiet waiting space to the way every X-ray was explained on screen, I never felt rushed. It was the calmest dental appointment I have ever had.',
-    author: 'Sample Patient — Maya L.',
+    author: 'Sample Patient — Reazon Poudel',
     treatment: 'General Checkup & Cleaning',
   },
   {
     id: 'testimonial-2',
     quote:
       'I had put off fixing a chipped front tooth for years out of nervousness. The team walked me through every option honestly and the final result looks completely natural.',
-    author: 'Sample Patient — Daniel K.',
+    author: 'Sample Patient — Bishesh Dhakal.',
     treatment: 'Cosmetic Bonding',
   },
   {
     id: 'testimonial-3',
     quote:
       'Booking was simple, pricing was shared clearly up front, and the hygienist checked in throughout my scaling to make sure I stayed comfortable.',
-    author: 'Sample Patient — Priya S.',
+    author: 'Sample Patient — Pranesh Pokharel',
     treatment: 'Dental Hygiene & Whitening',
   },
 ];
@@ -312,7 +312,7 @@ export const PREFERRED_TIMES = [
 ];
 
 export const OPENING_HOURS = [
-  { days: 'Monday – Friday', hours: '8:30 AM – 6:00 PM' },
-  { days: 'Saturday', hours: '9:00 AM – 2:00 PM' },
-  { days: 'Sunday', hours: 'Closed' },
+  { days: 'sunday – Thrusday', hours: '8:30 AM – 6:00 PM' },
+  { days: 'friday', hours: '9:00 AM – 2:00 PM' },
+  { days: 'Saturday', hours: 'Closed' },
 ];

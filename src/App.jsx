@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
 import { AppointmentSection } from './components/AppointmentSection';
-import { CallbackSection } from './components/CallbackSection';
 import { ContactSection } from './components/ContactSection';
 import { DentistsSection } from './components/DentistsSection';
 import { FloatingActions } from './components/FloatingActions';
@@ -63,7 +62,6 @@ export function App() {
             selectedTreatment={selectedTreatment}
             onTreatmentChange={setSelectedTreatment}
           />
-          <CallbackSection />
           <TestimonialsSection />
           <ContactSection />
         </main>

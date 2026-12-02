@@ -26,7 +26,7 @@ export function TestimonialsSection() {
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 0.06}>
-              <figure className="flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-ivory p-6 sm:p-7">
+              <figure className="card-hover flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-ivory p-6 sm:p-7">
                 <div>
                   <Quote
                     className="h-5 w-5 text-teal"

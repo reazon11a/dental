@@ -8,10 +8,10 @@ export const CLINIC_CONFIG = {
   email: env.VITE_CLINIC_EMAIL?.trim() || 'care@laxmidentalclinic.com',
   address:
     env.VITE_CLINIC_ADDRESS?.trim() ||
-    '420 Alderbrook Avenue, Suite 204, Portland, OR 97205',
+    'Laxmi Dental Clinic',
   mapsQuery:
     env.VITE_CLINIC_MAPS_QUERY?.trim() ||
-    '420+Alderbrook+Avenue+Portland+OR+97205',
+    '26.643765,87.9966791',
   formspreeAppointmentId: env.VITE_FORMSPREE_APPOINTMENT_ID?.trim() || '',
   formspreeCallbackId: env.VITE_FORMSPREE_CALLBACK_ID?.trim() || '',
 };
@@ -35,8 +35,8 @@ export function getWhatsAppHref(message = WHATSAPP_MESSAGES.general) {
   return `https://wa.me/${number}?text=${encoded}`;
 }
 
-export function getDirectionsHref(address = CLINIC_CONFIG.address) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+export function getDirectionsHref(query = CLINIC_CONFIG.mapsQuery) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
 export function getMapsEmbedUrl(query = CLINIC_CONFIG.mapsQuery) {

@@ -14,8 +14,7 @@ export function DentistsSection() {
               Meet the Clinicians Caring for Your Smile.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-accessible">
-              Our dental team brings thoughtful clinical training and a gentle
-              chairside manner to every consultation.
+              Meet the team behind your care.
             </p>
           </div>
           <p className="text-xs text-muted-accessible">
@@ -26,7 +25,7 @@ export function DentistsSection() {
         <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
           {DENTISTS.map((dentist, idx) => (
             <Reveal key={dentist.id} delay={idx * 0.06}>
-              <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-cream">
+              <article className="card-hover group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-cream">
                 <div className="overflow-hidden bg-ivory">
                   <img
                     src={dentist.image}
@@ -34,7 +33,7 @@ export function DentistsSection() {
                     width={720}
                     height={900}
                     loading="lazy"
-                    className="aspect-[4/5] w-full object-cover object-top"
+                    className="aspect-[4/5] w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">

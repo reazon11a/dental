@@ -32,8 +32,7 @@ export function WhyChooseUsSection() {
               Built Around Calm, Clarity, and Clinical Rigor.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-accessible">
-              Every aspect of our practice is structured so you know what to
-              expect, feel heard, and receive unhurried care.
+              Clear choices, thoughtful care, and time for your questions.
             </p>
           </Reveal>
 
@@ -42,7 +41,7 @@ export function WhyChooseUsSection() {
               const Icon = PILLAR_ICONS[item.icon] || ShieldCheck;
               return (
                 <Reveal key={item.id} delay={idx * 0.05}>
-                  <div className="flex h-full items-start gap-4 rounded-2xl border border-border-subtle bg-cream p-5 sm:p-6">
+                  <div className="card-hover flex h-full items-start gap-4 rounded-2xl border border-border-subtle bg-cream p-5 sm:p-6">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-ivory text-teal">
                       <Icon
                         className="h-5 w-5"

@@ -276,7 +276,7 @@ function AppointmentFormFields({
             required
             autoComplete="name"
             enterKeyHint="next"
-            placeholder="Jordan Taylor"
+            placeholder="Ajay Sharma"
             value={values.fullName}
             onChange={(e) => onFieldChange('fullName', e.target.value)}
             onBlur={() => onFieldBlur('fullName')}
@@ -314,7 +314,7 @@ function AppointmentFormFields({
             required
             autoComplete="tel"
             enterKeyHint="next"
-            placeholder="+1 (555) 234-5678"
+            placeholder="+977 9814981693"
             value={values.phone}
             onChange={(e) => onFieldChange('phone', e.target.value)}
             onBlur={() => onFieldBlur('phone')}

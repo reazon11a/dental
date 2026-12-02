@@ -73,9 +73,7 @@ export function TreatmentsSection({ onSelectTreatment }) {
             Comprehensive Care Under One Roof.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-accessible">
-            From routine preventive cleanings to restorative implants and
-            orthodontics, every treatment is planned conservatively around your
-            comfort and lasting oral health.
+            Preventive, restorative, and cosmetic care tailored to your needs.
           </p>
         </Reveal>
 
@@ -84,7 +82,7 @@ export function TreatmentsSection({ onSelectTreatment }) {
             const Icon = TREATMENT_ICONS[treatment.icon] || Stethoscope;
             return (
               <Reveal key={treatment.id} delay={(idx % 4) * 0.05}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-cream transition-all duration-300 hover:border-teal/40 hover:shadow-[0_10px_28px_rgba(37,43,41,0.06)]">
+                <article className="card-hover group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-cream">
                   <div className="relative overflow-hidden bg-ivory">
                     <img
                       src={treatment.image}
