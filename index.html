@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAFAF8" />
+
+    <title>Laxmi Dental Clinic | Modern, Patient-Centered Dental Care</title>
+    <meta
+      name="description"
+      content="Laxmi Dental Clinic offers calm, modern dental care including general dentistry, teeth whitening, dental implants, orthodontics, and hygiene. Request an appointment today."
+    />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Laxmi Dental Clinic | Your Smile Deserves the Best Care" />
+    <meta
+      property="og:description"
+      content="Modern dentistry, personalized attention, and comfortable treatments to help you smile with confidence."
+    />
+    <meta property="og:image" content="/images/og-clinic.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Laxmi Dental Clinic | Modern Dental Care" />
+    <meta
+      name="twitter:description"
+      content="Thoughtful care, modern dental technology, and comfortable treatments tailored to you."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-clinic.webp"
+      fetchpriority="high"
+      type="image/webp"
+    />
+
+    <!-- Typography: Manrope (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap"
+    />
+
+    <!-- LocalBusiness / Dentist Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dentist",
+        "name": "Laxmi Dental Clinic",
+        "description": "Modern, patient-focused dental clinic providing general, preventive, restorative, orthodontic, and cosmetic dentistry.",
+        "image": "/images/og-clinic.jpg",
+        "telephone": "+977 9814981693",
+        "email": "reazon@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Birtamod near Gauley Hotel",
+          "addressLocality": "Birtamod",
+          "addressRegion": "OR",
+          "postalCode": "52007",
+          "addressCountry": "Nepal"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:30",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "14:00"
+          }
+        ],
+        "medicalSpecialty": [
+          "General Dentistry",
+          "Cosmetic Dentistry",
+          "Implantology",
+          "Endodontics",
+          "Orthodontics"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
