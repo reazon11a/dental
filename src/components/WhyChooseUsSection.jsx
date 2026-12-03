@@ -6,62 +6,41 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { WHY_CHOOSE_US } from '../data/clinicData';
-import { Reveal } from './Reveal';
 
-const PILLAR_ICONS = {
-  HeartHandshake,
-  Cpu,
-  ShieldCheck,
-  MessageSquareText,
-  Feather,
-};
+const PILLAR_ICONS = { HeartHandshake, Cpu, ShieldCheck, MessageSquareText, Feather };
 
 export function WhyChooseUsSection() {
   return (
-    <section
-      id="why-choose-us"
-      className="border-y border-border-subtle bg-ivory py-16 sm:py-20 lg:py-24"
-    >
+    <section id="why-choose-us" className="on-dark bg-deep py-16 text-cream sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-4">
-            <p className="text-sm font-medium tracking-wide text-teal">
-              Why Choose Us
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
-              Built Around Calm, Clarity, and Clinical Rigor.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-accessible">
-              Clear choices, thoughtful care, and time for your questions.
-            </p>
-          </Reveal>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <h2 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
+                Calm, clear, and clinically careful.
+              </h2>
+              <p className="mt-4 max-w-sm text-base leading-relaxed text-mint/80">
+                Clear choices, thoughtful care, and time for your questions.
+              </p>
+            </div>
+          </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
-            {WHY_CHOOSE_US.map((item, idx) => {
+          <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-8">
+            {WHY_CHOOSE_US.map((item) => {
               const Icon = PILLAR_ICONS[item.icon] || ShieldCheck;
               return (
-                <Reveal key={item.id} delay={idx * 0.05}>
-                  <div className="card-hover flex h-full items-start gap-4 rounded-2xl border border-border-subtle bg-cream p-5 sm:p-6">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-ivory text-teal">
-                      <Icon
-                        className="h-5 w-5"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-display text-lg font-semibold text-charcoal">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted-accessible">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
+                <li key={item.id} className="border-t border-white/15 pt-5">
+                  <Icon className="h-6 w-6 text-glow" strokeWidth={1.75} aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-lg font-semibold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-mint/80">
+                    {item.description}
+                  </p>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

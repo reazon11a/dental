@@ -168,7 +168,7 @@ function UnconfiguredCallbackForm({
                 href={getWhatsAppHref(personalizedMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal px-4 py-2 text-xs font-medium text-cream transition-colors hover:bg-forest"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-teal px-4 py-2 text-xs font-medium text-cream transition-colors hover:bg-forest"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Request Callback on WhatsApp</span>
@@ -427,14 +427,11 @@ export function CallbackSection() {
           <div className="rounded-2xl border border-border-subtle bg-cream p-6 shadow-[0_8px_24px_rgba(37,43,41,0.04)] sm:p-8 lg:p-10">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
               <div className="lg:col-span-5">
-                <p className="text-sm font-medium tracking-wide text-teal">
-                  Quick Guidance
-                </p>
                 <h2
                   id="callback-heading"
                   className="mt-2 font-display text-2xl font-semibold leading-tight text-charcoal sm:text-3xl"
                 >
-                  Need Help Choosing a Treatment?
+                  Not sure which treatment you need?
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-muted-accessible">
                   Leave your number and our team will get in touch with you.

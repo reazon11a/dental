@@ -18,11 +18,8 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
-          <p className="text-sm font-medium tracking-wide text-teal">
-            Visit &amp; Contact
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
-            We&apos;re Here When You&apos;re Ready to Visit.
+          <h2 className="font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
+            Visit us, call, or message.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-accessible">
             Reach us by phone, WhatsApp, or email, or find directions directly
@@ -126,7 +123,7 @@ export function ContactSection() {
                   href={getDirectionsHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-teal px-5 py-3 text-sm font-medium text-cream transition-colors hover:bg-forest"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-teal px-5 py-3 text-sm font-medium text-cream transition-colors hover:bg-forest"
                 >
                   <Navigation className="h-4 w-4" aria-hidden="true" />
                   <span>Get Directions</span>

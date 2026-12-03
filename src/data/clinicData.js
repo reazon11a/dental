@@ -312,7 +312,7 @@ export const PREFERRED_TIMES = [
 ];
 
 export const OPENING_HOURS = [
-  { days: 'sunday – Thrusday', hours: '8:30 AM – 6:00 PM' },
-  { days: 'friday', hours: '9:00 AM – 2:00 PM' },
+  { days: 'Sunday – Thursday', hours: '8:30 AM – 6:00 PM' },
+  { days: 'Friday', hours: '9:00 AM – 2:00 PM' },
   { days: 'Saturday', hours: 'Closed' },
 ];

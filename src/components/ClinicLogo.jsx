@@ -1,10 +1,11 @@
 import { CLINIC_CONFIG } from '../config/clinic';
 
-export function ClinicLogo({ className = '' }) {
+export function ClinicLogo({ className = '', tone = 'dark' }) {
+  const onDark = tone === 'light';
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <span
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-forest text-cream"
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${onDark ? 'bg-glow text-deep' : 'bg-forest text-cream'}`}
         aria-hidden="true"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
@@ -17,7 +18,7 @@ export function ClinicLogo({ className = '' }) {
           />
         </svg>
       </span>
-      <span className="font-display text-base font-semibold tracking-tight text-charcoal sm:text-lg">
+      <span className={`font-display text-base font-semibold tracking-tight ${onDark ? 'text-white' : 'text-charcoal'} sm:text-lg`}>
         {CLINIC_CONFIG.name}
       </span>
     </span>

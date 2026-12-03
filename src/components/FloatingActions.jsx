@@ -40,7 +40,7 @@ export function FloatingActions() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with our dental clinic on WhatsApp"
-            className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-forest/15 bg-forest px-4 py-3 text-sm font-medium text-cream shadow-[0_10px_28px_rgba(35,76,71,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-teal"
+            className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/30 bg-teal px-4 py-3 text-sm font-medium text-cream shadow-[0_6px_18px_rgba(15,47,44,0.22)] transition-colors duration-200 hover:bg-forest"
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             <span>WhatsApp</span>
@@ -57,7 +57,7 @@ export function FloatingActions() {
           <div className="mx-auto flex max-w-lg items-center gap-2.5">
             <a
               href="#appointment"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-teal px-4 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-teal px-4 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
             >
               <Calendar className="h-4 w-4" aria-hidden="true" />
               <span>Book Appointment</span>
@@ -68,7 +68,7 @@ export function FloatingActions() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-forest/20 bg-ivory px-3.5 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-teal hover:text-cream"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-forest/20 bg-ivory px-3.5 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-teal hover:text-cream"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>WhatsApp</span>

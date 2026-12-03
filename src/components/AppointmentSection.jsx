@@ -160,7 +160,7 @@ function UnconfiguredAppointmentForm({
                     href={getWhatsAppHref(personalizedWhatsApp)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal px-4 py-2 text-xs font-medium text-cream transition-colors hover:bg-forest"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-teal px-4 py-2 text-xs font-medium text-cream transition-colors hover:bg-forest"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>Send via WhatsApp</span>
@@ -221,7 +221,7 @@ function AppointmentSuccessCard({ values, onReset }) {
           href={getWhatsAppHref(WHATSAPP_MESSAGES.appointment)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>Message Front Desk</span>
@@ -471,7 +471,7 @@ function AppointmentFormFields({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-teal px-6 py-3 text-base font-medium text-cream shadow-[0_2px_10px_rgba(35,76,71,0.12)] transition-colors hover:bg-forest disabled:cursor-not-allowed disabled:opacity-65"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-teal px-6 py-3 text-base font-medium text-cream shadow-[0_2px_10px_rgba(35,76,71,0.12)] transition-colors hover:bg-forest disabled:cursor-not-allowed disabled:opacity-65"
         >
           {submitting ? (
             <>
@@ -558,20 +558,17 @@ export function AppointmentSection({
   return (
     <section
       id="appointment"
-      className="border-t border-border-subtle bg-cream py-16 sm:py-20 lg:py-24"
+      className="bg-ivory py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Guidance & Direct Channel Column */}
           <Reveal className="lg:col-span-5">
-            <p className="text-sm font-medium tracking-wide text-teal">
-              Book a Visit
-            </p>
             <h2
               id="appointment-heading"
-              className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl"
+              className="font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl"
             >
-              Request an Appointment at a Time That Suits You.
+              Request an appointment at a time that suits you.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-accessible">
               Share your preferred treatment and window. Our front desk reviews

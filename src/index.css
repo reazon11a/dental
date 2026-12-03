@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #FAFAF8;
-  --color-ivory: #F3F6F4;
-  --color-teal: #397C76;
-  --color-forest: #234C47;
-  --color-charcoal: #252B29;
-  --color-muted: #777F7C;
-  --color-muted-accessible: #565E5B;
-  --color-border-subtle: #E2E7E4;
+  --color-cream: #F8FAF8;
+  --color-ivory: #EEF4F1;
+  --color-mint: #D6E8E3;
+  --color-teal: #2B7E76;
+  --color-forest: #1B4A45;
+  --color-deep: #0F2F2C;
+  --color-glow: #8FD6C7;
+  --color-charcoal: #1C2725;
+  --color-muted: #6C7773;
+  --color-muted-accessible: #4F5B57;
+  --color-border-subtle: #DCE6E2;
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {
@@ -43,12 +46,16 @@
   h4 {
     font-family: var(--font-display);
     color: var(--color-charcoal);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--color-forest);
     outline-offset: 3px;
+  }
+
+  :where(.on-dark) :where(a, button, [tabindex]):focus-visible {
+    outline-color: var(--color-glow);
   }
 
   :where(input, select, textarea) {
@@ -89,22 +96,11 @@
 }
 
 .card-hover {
-  transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms ease,
-    border-color 240ms ease;
+  transition: border-color 200ms ease, background-color 200ms ease;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
   .card-hover:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--color-teal) 35%, var(--color-border-subtle));
-    box-shadow: 0 12px 30px rgb(37 43 41 / 8%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-hover {
-    transition: none;
+    border-color: color-mix(in srgb, var(--color-teal) 45%, var(--color-border-subtle));
   }
 }

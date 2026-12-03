@@ -6,16 +6,13 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="border-t border-border-subtle bg-cream py-16 sm:py-20 lg:py-24"
+      className="bg-cream py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium tracking-wide text-teal">
-              Patient Stories
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
-              A Calm Experience Patients Notice.
+            <h2 className="font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
+              A calm visit patients notice.
             </h2>
           </div>
           <p className="text-xs text-muted-accessible">
@@ -26,14 +23,14 @@ export function TestimonialsSection() {
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 0.06}>
-              <figure className="card-hover flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-ivory p-6 sm:p-7">
+              <figure className="flex h-full flex-col justify-between rounded-2xl bg-ivory p-6 sm:p-8">
                 <div>
                   <Quote
-                    className="h-5 w-5 text-teal"
+                    className="h-6 w-6 text-teal/70"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
-                  <blockquote className="mt-4 text-base leading-relaxed text-charcoal">
+                  <blockquote className="mt-4 font-display text-lg font-medium leading-snug text-charcoal">
                     “{item.quote}”
                   </blockquote>
                 </div>

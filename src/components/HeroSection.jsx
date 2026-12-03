@@ -1,90 +1,103 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Calendar, MessageCircle } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, MapPin, Phone } from 'lucide-react';
 import {
   CLINIC_CONFIG,
-  WHATSAPP_MESSAGES,
-  getWhatsAppHref,
+  getDirectionsHref,
+  getTelHref,
 } from '../config/clinic';
-import { HERO_IMAGE } from '../data/clinicData';
+import { HERO_IMAGE, OPENING_HOURS } from '../data/clinicData';
 
 export function HeroSection() {
   return (
-    <section
-      id="home"
-      className="relative bg-cream pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24"
-    >
+    <section id="home" className="on-dark relative overflow-hidden bg-deep text-cream">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Editorial Copy Column */}
+        <div className="grid items-end gap-10 pt-12 lg:grid-cols-12 lg:gap-12 lg:pt-20">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="pb-4 lg:col-span-7 lg:pb-20"
           >
-            <p className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-ivory px-3.5 py-1.5 text-sm font-medium text-forest">
-              <span
-                className="h-2 w-2 rounded-full bg-teal"
-                aria-hidden="true"
-              />
-              <span>{CLINIC_CONFIG.tagline}</span>
-            </p>
-
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-charcoal sm:text-5xl lg:text-[3.5rem]">
-              Your Smile Deserves the Best Care.
+            <h1 className="font-display text-[2.6rem] font-bold leading-[1.04] text-white sm:text-6xl lg:text-[4.5rem]">
+              Your smile deserves the best care.
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-accessible sm:text-lg">
-              Modern dentistry, personalized attention, and comfortable
-              treatments to help you smile with confidence.
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-mint/85">
+              Modern dentistry, personal attention, and comfortable treatment
+              at {CLINIC_CONFIG.name}.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="#appointment"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal px-6 py-3 text-base font-medium text-cream shadow-[0_2px_10px_rgba(35,76,71,0.12)] transition-colors hover:bg-forest"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-glow px-7 py-3 text-base font-semibold text-deep transition-colors hover:bg-white"
               >
                 <Calendar className="h-4 w-4" aria-hidden="true" />
-                <span>Book an Appointment</span>
+                <span>Book an appointment</span>
               </a>
-
               <a
                 href="#treatments"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-subtle bg-ivory px-6 py-3 text-base font-medium text-charcoal transition-colors hover:border-teal/50 hover:text-forest"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3 text-base font-medium text-white transition-colors hover:border-glow hover:text-glow"
               >
-                <span>Explore Treatments</span>
+                <span>See treatments</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border-subtle pt-5 text-sm text-muted-accessible">
-              <a
-                href={getWhatsAppHref(WHATSAPP_MESSAGES.general)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 font-medium text-forest transition-colors hover:text-teal"
-              >
-                <MessageCircle
-                  className="h-4 w-4 text-teal"
-                  aria-hidden="true"
-                />
-                <span>Message us on WhatsApp</span>
-              </a>
-              <span aria-hidden="true" className="hidden text-border-subtle sm:inline">
-                |
-              </span>
-              <span>Mon–Fri 8:30 AM – 6:00 PM · Sat 9:00 AM – 2:00 PM</span>
-            </div>
+            <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-6 text-sm sm:grid-cols-3 sm:gap-x-8">
+              <div className="col-span-2 sm:col-span-1">
+                <dt className="flex items-center gap-2 font-medium text-glow">
+                  <Clock className="h-4 w-4" aria-hidden="true" />
+                  Hours
+                </dt>
+                <dd className="mt-1.5 leading-relaxed text-mint/85">
+                  {OPENING_HOURS.map((row) => (
+                    <span key={row.days} className="block">
+                      {row.days}: {row.hours}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-2 font-medium text-glow">
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Call
+                </dt>
+                <dd className="mt-1.5">
+                  <a
+                    href={getTelHref()}
+                    className="inline-flex min-h-11 items-center text-white underline decoration-white/30 underline-offset-4 hover:decoration-glow"
+                  >
+                    {CLINIC_CONFIG.phone}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-2 font-medium text-glow">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  Find us
+                </dt>
+                <dd className="mt-1.5">
+                  <a
+                    href={getDirectionsHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center text-white underline decoration-white/30 underline-offset-4 hover:decoration-glow"
+                  >
+                    Get directions
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </motion.div>
 
-          {/* Architectural Clinic Photography Column */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
           >
-            <figure className="overflow-hidden rounded-2xl border border-border-subtle bg-ivory shadow-[0_14px_38px_rgba(37,43,41,0.06)]">
+            <figure className="mx-auto max-w-md overflow-hidden rounded-t-[999px] bg-forest lg:max-w-none">
               <img
                 src={HERO_IMAGE.src}
                 alt={HERO_IMAGE.alt}
@@ -93,14 +106,8 @@ export function HeroSection() {
                 fetchPriority="high"
                 loading="eager"
                 decoding="sync"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/5] w-full object-cover"
               />
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-cream px-5 py-3.5 text-sm text-muted-accessible">
-                <span className="font-medium text-charcoal">
-                  Calm, daylight-filled treatment suites
-                </span>
-                <span>Gentle care · Digital diagnostics</span>
-              </figcaption>
             </figure>
           </motion.div>
         </div>

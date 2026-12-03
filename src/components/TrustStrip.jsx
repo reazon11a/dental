@@ -1,43 +1,31 @@
 import { HeartHandshake, ScanLine, Sparkles, UserCheck } from 'lucide-react';
 import { TRUST_INDICATORS } from '../data/clinicData';
-import { Reveal } from './Reveal';
 
-const ICON_MAP = {
-  UserCheck,
-  ScanLine,
-  HeartHandshake,
-  Sparkles,
-};
+const ICON_MAP = { UserCheck, ScanLine, HeartHandshake, Sparkles };
 
 export function TrustStrip() {
   return (
-    <section
-      aria-label="Clinic Care Standards"
-      className="border-y border-border-subtle bg-ivory py-10 sm:py-12"
-    >
+    <section aria-label="Clinic care standards" className="bg-mint/60 py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {TRUST_INDICATORS.map((item, idx) => {
+        <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+          {TRUST_INDICATORS.map((item) => {
             const Icon = ICON_MAP[item.icon];
             return (
-              <Reveal key={item.id} delay={idx * 0.05}>
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-cream text-teal">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h2 className="font-display text-base font-semibold text-charcoal">
-                      {item.title}
-                    </h2>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-accessible">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
+              <li
+                key={item.id}
+                className="lg:border-l lg:border-teal/20 lg:px-7 lg:first:border-l-0 lg:first:pl-0"
+              >
+                <Icon className="h-6 w-6 text-teal" strokeWidth={1.75} aria-hidden="true" />
+                <h2 className="mt-3 font-display text-base font-semibold leading-snug text-forest">
+                  {item.title}
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-accessible">
+                  {item.description}
+                </p>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

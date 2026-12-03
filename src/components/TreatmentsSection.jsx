@@ -62,78 +62,55 @@ export function TreatmentsSection({ onSelectTreatment }) {
   return (
     <section
       id="treatments"
-      className="border-t border-border-subtle bg-cream py-16 sm:py-20 lg:py-24"
+      className="bg-cream py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
-          <p className="text-sm font-medium tracking-wide text-teal">
-            Dental Treatments
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
-            Comprehensive Care Under One Roof.
+          <h2 className="font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
+            Complete dental care under one roof.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-accessible">
             Preventive, restorative, and cosmetic care tailored to your needs.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {TREATMENTS.map((treatment, idx) => {
+        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {TREATMENTS.map((treatment) => {
             const Icon = TREATMENT_ICONS[treatment.icon] || Stethoscope;
             return (
-              <Reveal key={treatment.id} delay={(idx % 4) * 0.05}>
-                <article className="card-hover group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-cream">
-                  <div className="relative overflow-hidden bg-ivory">
-                    <img
-                      src={treatment.image}
-                      alt={treatment.imageAlt}
-                      width={800}
-                      height={600}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
+              <article key={treatment.id} className="group flex h-full flex-col">
+                <div className="overflow-hidden rounded-xl bg-ivory">
+                  <img
+                    src={treatment.image}
+                    alt={treatment.imageAlt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
 
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-ivory text-teal">
-                        <Icon
-                          className="h-4 w-4"
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <h3 className="font-display text-lg font-semibold leading-snug text-charcoal">
-                        {treatment.title}
-                      </h3>
-                    </div>
-
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-accessible">
-                      {treatment.shortDescription}
-                    </p>
-
-                    <div className="mt-4 border-t border-border-subtle pt-3.5">
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          lastTriggerRef.current = event.currentTarget;
-                          setSelected(treatment);
-                        }}
-                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-forest transition-colors hover:text-teal"
-                      >
-                        <span>Learn More</span>
-                        <span className="visually-hidden">
-                          about {treatment.title}
-                        </span>
-                        <ArrowRight
-                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
+                <div className="mt-4 flex flex-1 flex-col">
+                  <h3 className="flex items-center gap-2 font-display text-lg font-semibold leading-snug text-charcoal">
+                    <Icon className="h-4 w-4 shrink-0 text-teal" strokeWidth={2} aria-hidden="true" />
+                    {treatment.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-accessible">
+                    {treatment.shortDescription}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      lastTriggerRef.current = event.currentTarget;
+                      setSelected(treatment);
+                    }}
+                    className="mt-2 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-forest underline decoration-teal/40 underline-offset-4 transition-colors hover:text-teal hover:decoration-teal"
+                  >
+                    <span>Details</span>
+                    <span className="visually-hidden">about {treatment.title}</span>
+                  </button>
+                </div>
+              </article>
             );
           })}
         </div>
@@ -218,7 +195,7 @@ export function TreatmentsSection({ onSelectTreatment }) {
                 <button
                   type="button"
                   onClick={handleBookFromDialog}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-teal px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
                 >
                   <span>Request {selected.title}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

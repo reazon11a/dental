@@ -38,7 +38,7 @@ export function Footer({ onSelectTreatment }) {
   };
 
   return (
-    <footer className="border-t border-border-subtle bg-cream pb-24 text-charcoal md:pb-20">
+    <footer className="on-dark bg-deep pb-24 text-cream md:pb-20">
       <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
@@ -48,9 +48,9 @@ export function Footer({ onSelectTreatment }) {
               className="inline-flex min-h-11 items-center rounded-xl"
               aria-label={`${CLINIC_CONFIG.name} back to top`}
             >
-              <ClinicLogo />
+              <ClinicLogo tone="light" />
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-accessible">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-mint/75">
               Modern, gentle dentistry focused on long-term oral health,
               transparent communication, and a calm clinical experience.
             </p>
@@ -61,7 +61,7 @@ export function Footer({ onSelectTreatment }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border-subtle bg-ivory text-forest transition-colors hover:border-teal/50 hover:text-teal"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-white/20 bg-white/5 text-glow transition-colors hover:border-glow hover:text-glow"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -70,7 +70,7 @@ export function Footer({ onSelectTreatment }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border-subtle bg-ivory text-forest transition-colors hover:border-teal/50 hover:text-teal"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-white/20 bg-white/5 text-glow transition-colors hover:border-glow hover:text-glow"
               >
                 <svg
                   className="h-4 w-4"
@@ -92,7 +92,7 @@ export function Footer({ onSelectTreatment }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border-subtle bg-ivory text-forest transition-colors hover:border-teal/50 hover:text-teal"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-white/20 bg-white/5 text-glow transition-colors hover:border-glow hover:text-glow"
               >
                 <svg
                   className="h-4 w-4"
@@ -114,7 +114,7 @@ export function Footer({ onSelectTreatment }) {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h2 className="font-display text-sm font-semibold text-charcoal">
+            <h2 className="font-display text-sm font-semibold text-white">
               Navigation
             </h2>
             <ul className="mt-3 space-y-1">
@@ -122,7 +122,7 @@ export function Footer({ onSelectTreatment }) {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-sm text-muted-accessible transition-colors hover:text-forest"
+                    className="inline-flex min-h-11 items-center text-sm text-mint/75 transition-colors hover:text-glow"
                   >
                     {link.label}
                   </a>
@@ -133,7 +133,7 @@ export function Footer({ onSelectTreatment }) {
 
           {/* Treatments */}
           <div className="lg:col-span-3">
-            <h2 className="font-display text-sm font-semibold text-charcoal">
+            <h2 className="font-display text-sm font-semibold text-white">
               Treatments
             </h2>
             <ul className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1">
@@ -142,7 +142,7 @@ export function Footer({ onSelectTreatment }) {
                   <button
                     type="button"
                     onClick={() => handleTreatmentJump(item.title)}
-                    className="inline-flex min-h-11 items-center text-left text-sm text-muted-accessible transition-colors hover:text-forest"
+                    className="inline-flex min-h-11 items-center text-left text-sm text-mint/75 transition-colors hover:text-glow"
                   >
                     {item.title}
                   </button>
@@ -153,26 +153,26 @@ export function Footer({ onSelectTreatment }) {
 
           {/* Contact Info */}
           <div className="lg:col-span-3">
-            <h2 className="font-display text-sm font-semibold text-charcoal">
+            <h2 className="font-display text-sm font-semibold text-white">
               Clinic Contact
             </h2>
-            <div className="mt-3 space-y-2 text-sm text-muted-accessible">
+            <div className="mt-3 space-y-2 text-sm text-mint/75">
               <p className="leading-relaxed">{CLINIC_CONFIG.address}</p>
               <p>
                 <a
                   href={getTelHref()}
-                  className="inline-flex min-h-11 items-center gap-2 font-medium text-charcoal transition-colors hover:text-teal"
+                  className="inline-flex min-h-11 items-center gap-2 font-medium text-white transition-colors hover:text-glow"
                 >
-                  <Phone className="h-4 w-4 text-teal" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-glow" aria-hidden="true" />
                   <span>{CLINIC_CONFIG.phone}</span>
                 </a>
               </p>
               <p>
                 <a
                   href={`mailto:${CLINIC_CONFIG.email}`}
-                  className="inline-flex min-h-11 items-center gap-2 break-all font-medium text-charcoal transition-colors hover:text-teal"
+                  className="inline-flex min-h-11 items-center gap-2 break-all font-medium text-white transition-colors hover:text-glow"
                 >
-                  <Mail className="h-4 w-4 text-teal" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-glow" aria-hidden="true" />
                   <span>{CLINIC_CONFIG.email}</span>
                 </a>
               </p>
@@ -181,7 +181,7 @@ export function Footer({ onSelectTreatment }) {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border-subtle pt-6 text-xs text-muted-accessible sm:flex-row sm:items-center md:pr-36">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-mint/75 sm:flex-row sm:items-center md:pr-36">
           <p>
             © {CURRENT_YEAR} {CLINIC_CONFIG.name}. All rights reserved.
           </p>
@@ -191,7 +191,7 @@ export function Footer({ onSelectTreatment }) {
               ref={privacyTriggerRef}
               type="button"
               onClick={() => setPrivacyOpen(true)}
-              className="inline-flex min-h-11 items-center font-medium text-forest underline decoration-border-subtle underline-offset-4 transition-colors hover:text-teal"
+              className="inline-flex min-h-11 items-center font-medium text-glow underline decoration-white/30 underline-offset-4 transition-colors hover:text-glow"
             >
               Privacy Policy
             </button>
@@ -258,7 +258,7 @@ export function Footer({ onSelectTreatment }) {
           <button
             type="button"
             onClick={handleClosePrivacy}
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-teal px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-teal px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
           >
             Close
           </button>

@@ -29,11 +29,8 @@ export function AboutSection() {
 
           {/* Editorial Story Column */}
           <Reveal className="order-1 lg:order-2 lg:col-span-6" delay={0.06}>
-            <p className="text-sm font-medium tracking-wide text-teal">
-              About Our Clinic
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
-              Care That Goes Beyond Your Smile.
+            <h2 className="font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
+              Care that goes beyond your smile.
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-accessible">
               Thoughtful dental care, clear explanations, and treatment planned
@@ -59,7 +56,7 @@ export function AboutSection() {
                 href="#why-choose-us"
                 className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-teal"
               >
-                <span>Learn More</span>
+                <span>See why patients choose us</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             </div>

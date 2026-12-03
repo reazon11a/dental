@@ -83,8 +83,8 @@ export function Navbar({ activeSection }) {
                     aria-current={isCurrent ? 'page' : undefined}
                     className={`inline-flex min-h-11 items-center rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                       isCurrent
-                        ? 'bg-ivory text-forest underline decoration-teal decoration-2 underline-offset-4'
-                        : 'text-charcoal/85 hover:bg-ivory hover:text-forest'
+                        ? 'text-forest underline decoration-teal decoration-2 underline-offset-[10px]'
+                        : 'text-charcoal/85 hover:text-teal'
                     }`}
                   >
                     {link.label}
@@ -101,7 +101,7 @@ export function Navbar({ activeSection }) {
             href={getWhatsAppHref(WHATSAPP_MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-subtle bg-cream px-3.5 py-2 text-sm font-medium text-charcoal transition-colors hover:border-teal/50 hover:bg-ivory hover:text-forest"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-subtle bg-cream px-3.5 py-2 text-sm font-medium text-charcoal transition-colors hover:border-teal/50 hover:bg-ivory hover:text-forest"
           >
             <MessageCircle className="h-4 w-4 text-teal" aria-hidden="true" />
             <span>WhatsApp</span>
@@ -109,7 +109,7 @@ export function Navbar({ activeSection }) {
 
           <a
             href="#appointment"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-teal px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-teal px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest"
           >
             Book Appointment
           </a>
@@ -119,7 +119,7 @@ export function Navbar({ activeSection }) {
         <div className="flex items-center gap-2 lg:hidden">
           <a
             href="#appointment"
-            className="hidden min-h-11 items-center justify-center rounded-xl bg-teal px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-forest sm:inline-flex"
+            className="hidden min-h-11 items-center justify-center rounded-full bg-teal px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-forest sm:inline-flex"
           >
             Book Appointment
           </a>
@@ -164,7 +164,7 @@ export function Navbar({ activeSection }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-3 top-3 z-50 max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-border-subtle bg-cream p-5 shadow-[0_18px_48px_rgba(37,43,41,0.14)] lg:hidden"
+              className="fixed inset-x-3 top-3 z-50 max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-border-subtle bg-cream p-5 shadow-[0_18px_48px_rgba(15,47,44,0.16)] lg:hidden"
             >
               <div className="flex items-center justify-between border-b border-border-subtle pb-4">
                 <ClinicLogo />
@@ -216,7 +216,7 @@ export function Navbar({ activeSection }) {
                 <a
                   href="#appointment"
                   onClick={handleLinkClick}
-                  className="flex min-h-12 w-full items-center justify-center rounded-xl bg-teal px-5 py-3 text-base font-medium text-cream transition-colors hover:bg-forest"
+                  className="flex min-h-12 w-full items-center justify-center rounded-full bg-teal px-5 py-3 text-base font-medium text-cream transition-colors hover:bg-forest"
                 >
                   Book Appointment
                 </a>

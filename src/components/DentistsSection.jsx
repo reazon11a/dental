@@ -7,11 +7,8 @@ export function DentistsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium tracking-wide text-teal">
-              Our Dentists
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
-              Meet the Clinicians Caring for Your Smile.
+            <h2 className="font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
+              Meet the dentists caring for your smile.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-accessible">
               Meet the team behind your care.
