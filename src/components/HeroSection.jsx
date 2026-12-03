@@ -12,7 +12,7 @@ export function HeroSection() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
-  const [videoPlaybackBlocked, setVideoPlaybackBlocked] = useState(false);
+  const [videoUnavailable, setVideoUnavailable] = useState(false);
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -29,16 +29,7 @@ export function HeroSection() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || prefersReducedMotion) {
-      video?.pause();
-      return;
-    }
-
-    video.play().catch(() => {
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setVideoPlaybackBlocked(true);
-      }
-    });
+    if (prefersReducedMotion) video?.pause();
   }, [prefersReducedMotion]);
 
   return (
@@ -131,35 +122,40 @@ export function HeroSection() {
             className="order-1 lg:order-2 lg:col-span-6"
           >
             <figure className="overflow-hidden rounded-3xl border border-border-subtle bg-ivory shadow-[0_20px_56px_rgba(35,76,71,0.12)] ring-1 ring-white/70">
-              <video
-                ref={videoRef}
-                aria-label="A short tour of the clinic and its dental care team"
-                autoPlay={!prefersReducedMotion}
-                controls
-                loop={!prefersReducedMotion}
-                muted
-                playsInline
-                poster={HERO_IMAGE.src}
-                preload={prefersReducedMotion ? 'none' : 'auto'}
-                width="960"
-                height="540"
-                className="aspect-video w-full object-cover sm:aspect-4/3"
-              >
-                <source src="/images/clinic-tour.mp4" type="video/mp4" />
+              {prefersReducedMotion || videoUnavailable ? (
                 <img
                   src={HERO_IMAGE.src}
                   alt={HERO_IMAGE.alt}
                   width={HERO_IMAGE.width}
                   height={HERO_IMAGE.height}
+                  className="aspect-video w-full object-cover sm:aspect-4/3"
                 />
-              </video>
+              ) : (
+                <video
+                  ref={videoRef}
+                  aria-label="A short tour of the clinic and its dental care team"
+                  autoPlay
+                  controls={false}
+                  loop
+                  muted
+                  playsInline
+                  poster={HERO_IMAGE.src}
+                  preload="auto"
+                  width="960"
+                  height="540"
+                  className="aspect-video w-full object-cover sm:aspect-4/3"
+                  onError={() => setVideoUnavailable(true)}
+                >
+                  <source src="/images/clinic-tour.mp4" type="video/mp4" />
+                </video>
+              )}
               <figcaption className="flex flex-col items-start gap-1 border-t border-border-subtle bg-cream px-4 py-3 text-sm text-muted-accessible sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-5 sm:py-3.5">
                 <span className="font-medium text-charcoal">
                   A look inside our clinic
                 </span>
                 <span aria-live="polite">
-                  {videoPlaybackBlocked
-                    ? 'Automatic playback unavailable — use the controls to play the tour'
+                  {videoUnavailable
+                    ? 'Video preview unavailable; showing a clinic photo'
                     : 'Meet your care team'}
                 </span>
               </figcaption>
