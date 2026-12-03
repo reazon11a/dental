@@ -1,7 +1,4 @@
 import aboutConsultationImg from '../assets/images/about-consultation.webp';
-import dentist1Img from '../assets/images/dentist-1.webp';
-import dentist2Img from '../assets/images/dentist-2.webp';
-import dentist3Img from '../assets/images/dentist-3.webp';
 import treatmentGeneralImg from '../assets/images/treatment-general.webp';
 import treatmentWhiteningImg from '../assets/images/treatment-whitening.webp';
 import treatmentImplantsImg from '../assets/images/treatment-implants.webp';
@@ -29,7 +26,7 @@ export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Treatments', href: '#treatments' },
-  { label: 'Our Dentists', href: '#dentists' },
+  { label: 'Our Care Team', href: '#dentists' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -237,65 +234,6 @@ export const WHY_CHOOSE_US = [
   },
 ];
 
-// Placeholder dentist profiles designed for effortless replacement by the clinic owner.
-export const DENTISTS = [
-  {
-    id: 'dentist-1',
-    name: 'Nurse Prajina',
-    designation: 'Lead General & Cosmetic Dentist',
-    qualifications: '[Placeholder: DDS, University Dental School]',
-    specialization: 'Preventive Care, Minimal-Prep Veneers & Restorative Dentistry',
-    bio: 'Focuses on conservative, enamel-preserving treatments and calm communication for patients who appreciate unhurried care.',
-    image: dentist1Img,
-    imageAlt: 'Portrait of Dr. Elena Rostova in teal clinical scrubs',
-  },
-  {
-    id: 'dentist-2',
-    name: 'Dr. sudarsan',
-    designation: 'Implant & Endodontic Clinician',
-    qualifications: '[Placeholder: DMD, Residency in Oral Surgery & Endodontics]',
-    specialization: 'Dental Implants, Root Canal Therapy & Gentle Extractions',
-    bio: 'Combines 3D digital planning with meticulous pain management to make complex restorative procedures straightforward.',
-    image: dentist2Img,
-    imageAlt: 'Portrait of Dr. Aarav Mehta in a white clinical coat',
-  },
-  {
-    id: 'dentist-3',
-    name: 'Dr. Praju',
-    designation: 'Orthodontics & Preventive Specialist',
-    qualifications: '[Placeholder: DDS, MS in Orthodontics]',
-    specialization: 'Clear Aligners, Ceramic Braces & Bite Harmony',
-    bio: 'Designs individualized orthodontic plans for teens and adults, balancing healthy jaw function with natural smile esthetics.',
-    image: dentist3Img,
-    imageAlt: 'Portrait of Dr. Claire Alvarez smiling in a white lab coat',
-  },
-];
-
-// Sample placeholder testimonials for the clinic owner to replace with genuine patient feedback.
-export const TESTIMONIALS = [
-  {
-    id: 'testimonial-1',
-    quote:
-      'From the quiet waiting space to the way every X-ray was explained on screen, I never felt rushed. It was the calmest dental appointment I have ever had.',
-    author: 'Sample Patient — Reazon Poudel',
-    treatment: 'General Checkup & Cleaning',
-  },
-  {
-    id: 'testimonial-2',
-    quote:
-      'I had put off fixing a chipped front tooth for years out of nervousness. The team walked me through every option honestly and the final result looks completely natural.',
-    author: 'Sample Patient — Bishesh Dhakal.',
-    treatment: 'Cosmetic Bonding',
-  },
-  {
-    id: 'testimonial-3',
-    quote:
-      'Booking was simple, pricing was shared clearly up front, and the hygienist checked in throughout my scaling to make sure I stayed comfortable.',
-    author: 'Sample Patient — Pranesh Pokharel',
-    treatment: 'Dental Hygiene & Whitening',
-  },
-];
-
 export const CALLBACK_INTERESTS = [
   'General Consultation',
   'Teeth Whitening',
@@ -304,15 +242,8 @@ export const CALLBACK_INTERESTS = [
   'Other',
 ];
 
-export const PREFERRED_TIMES = [
-  'Morning (8:30 AM – 12:00 PM)',
-  'Midday (12:00 PM – 3:00 PM)',
-  'Afternoon (3:00 PM – 6:00 PM)',
-  'Saturday Morning (9:00 AM – 2:00 PM)',
-];
-
 export const OPENING_HOURS = [
-  { days: 'sunday – Thrusday', hours: '8:30 AM – 6:00 PM' },
-  { days: 'friday', hours: '9:00 AM – 2:00 PM' },
+  { days: 'Sunday–Thursday', hours: '8:30 AM–6:00 PM' },
+  { days: 'Friday', hours: '9:00 AM–2:00 PM' },
   { days: 'Saturday', hours: 'Closed' },
 ];

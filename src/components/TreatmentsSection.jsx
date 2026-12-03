@@ -90,7 +90,7 @@ export function TreatmentsSection({ onSelectTreatment }) {
                       width={800}
                       height={600}
                       loading="lazy"
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
                     />
                   </div>
 
@@ -126,7 +126,7 @@ export function TreatmentsSection({ onSelectTreatment }) {
                           about {treatment.title}
                         </span>
                         <ArrowRight
-                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                          className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5"
                           aria-hidden="true"
                         />
                       </button>

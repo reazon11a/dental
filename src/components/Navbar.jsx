@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import {
   CLINIC_CONFIG,
@@ -15,6 +15,7 @@ export function Navbar({ activeSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
@@ -147,10 +148,10 @@ export function Navbar({ activeSection }) {
         {mobileOpen && (
           <>
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
               className="fixed inset-0 z-40 bg-charcoal/25 backdrop-blur-[2px] lg:hidden"
               onClick={() => setMobileOpen(false)}
               aria-hidden="true"
@@ -160,10 +161,15 @@ export function Navbar({ activeSection }) {
               role="dialog"
               aria-modal="true"
               aria-label="Mobile navigation"
-              initial={{ opacity: 0, y: -12 }}
+              initial={
+                prefersReducedMotion ? false : { opacity: 0, y: -12 }
+              }
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.24,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="fixed inset-x-3 top-3 z-50 max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-border-subtle bg-cream p-5 shadow-[0_18px_48px_rgba(37,43,41,0.14)] lg:hidden"
             >
               <div className="flex items-center justify-between border-b border-border-subtle pb-4">

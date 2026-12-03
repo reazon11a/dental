@@ -40,7 +40,7 @@ export function FloatingActions() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with our dental clinic on WhatsApp"
-            className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-forest/15 bg-forest px-4 py-3 text-sm font-medium text-cream shadow-[0_10px_28px_rgba(35,76,71,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-teal"
+            className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-forest/15 bg-forest px-4 py-3 text-sm font-medium text-cream transition-colors duration-200 hover:bg-teal motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 shadow-[0_10px_28px_rgba(35,76,71,0.25)]"
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             <span>WhatsApp</span>

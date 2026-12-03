@@ -22,7 +22,7 @@ export function AboutSection() {
                 width={ABOUT_IMAGE.width}
                 height={ABOUT_IMAGE.height}
                 loading="lazy"
-                className="aspect-[5/4] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.02]"
+                className="aspect-[5/4] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]"
               />
             </div>
           </Reveal>
@@ -60,7 +60,7 @@ export function AboutSection() {
                 className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-teal"
               >
                 <span>Learn More</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             </div>
           </Reveal>

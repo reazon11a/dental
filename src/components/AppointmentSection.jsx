@@ -14,7 +14,7 @@ import {
   getTelHref,
   getWhatsAppHref,
 } from '../config/clinic';
-import { PREFERRED_TIMES, TREATMENTS } from '../data/clinicData';
+import { TREATMENTS } from '../data/clinicData';
 import {
   getTodayIsoDate,
   validateName,
@@ -29,9 +29,29 @@ const INITIAL_VALUES = {
   email: '',
   treatment: TREATMENTS[0].title,
   preferredDate: '',
-  preferredTime: PREFERRED_TIMES[0],
+  preferredTime: '',
   message: '',
 };
+
+const WEEKDAY_TIME_SLOTS = [
+  'Morning (8:30 AM – 12:00 PM)',
+  'Midday (12:00 PM – 3:00 PM)',
+  'Afternoon (3:00 PM – 6:00 PM)',
+];
+
+const FRIDAY_TIME_SLOTS = [
+  'Morning (9:00 AM – 12:00 PM)',
+  'Midday (12:00 PM – 2:00 PM)',
+];
+
+function getPreferredTimeSlots(date) {
+  if (!date) return [];
+
+  const day = new Date(`${date}T00:00:00`).getDay();
+  if (day === 5) return FRIDAY_TIME_SLOTS;
+  if (day === 6) return [];
+  return WEEKDAY_TIME_SLOTS;
+}
 
 function FormspreeAppointmentForm({
   formId,
@@ -242,6 +262,7 @@ function AppointmentFormFields({
   onSubmit,
 }) {
   const minDate = getTodayIsoDate();
+  const preferredTimeSlots = getPreferredTimeSlots(values.preferredDate);
 
   return (
     <form
@@ -412,6 +433,9 @@ function AppointmentFormFields({
           >
             Preferred Appointment Date
           </label>
+          <p id="appt-date-hint" className="mt-1 text-xs text-muted-accessible">
+            Open Sunday–Friday; closed Saturdays.
+          </p>
           <input
             id="appt-date"
             name="preferredDate"
@@ -419,8 +443,26 @@ function AppointmentFormFields({
             min={minDate}
             value={values.preferredDate}
             onChange={(e) => onFieldChange('preferredDate', e.target.value)}
-            className="mt-1.5 block min-h-12 w-full rounded-xl border border-border-subtle bg-cream px-4 py-3 text-charcoal transition-colors focus:border-teal"
+            onBlur={() => onFieldBlur('preferredDate')}
+            aria-invalid={errors.preferredDate ? 'true' : undefined}
+            aria-describedby={
+              errors.preferredDate
+                ? 'appt-date-hint appt-date-error'
+                : 'appt-date-hint'
+            }
+            className={`mt-1.5 block min-h-12 w-full rounded-xl border bg-cream px-4 py-3 text-charcoal transition-colors focus:border-teal ${
+              errors.preferredDate ? 'border-red-600' : 'border-border-subtle'
+            }`}
           />
+          {errors.preferredDate && (
+            <p
+              id="appt-date-error"
+              role="alert"
+              className="mt-1.5 text-xs font-medium text-red-700"
+            >
+              {errors.preferredDate}
+            </p>
+          )}
         </div>
 
         <div>
@@ -435,9 +477,15 @@ function AppointmentFormFields({
             name="preferredTime"
             value={values.preferredTime}
             onChange={(e) => onFieldChange('preferredTime', e.target.value)}
-            className="mt-1.5 block min-h-12 w-full rounded-xl border border-border-subtle bg-cream px-4 py-3 text-charcoal transition-colors focus:border-teal"
+            disabled={!preferredTimeSlots.length}
+            className="mt-1.5 block min-h-12 w-full rounded-xl border border-border-subtle bg-cream px-4 py-3 text-charcoal transition-colors focus:border-teal disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {PREFERRED_TIMES.map((slot) => (
+            <option value="">
+              {values.preferredDate
+                ? 'No time preference'
+                : 'Choose a date to see available times'}
+            </option>
+            {preferredTimeSlots.map((slot) => (
               <option key={slot} value={slot}>
                 {slot}
               </option>
@@ -475,7 +523,10 @@ function AppointmentFormFields({
         >
           {submitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <Loader2
+                className="h-4 w-4 animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
               <span>Sending Request...</span>
             </>
           ) : (
@@ -515,6 +566,12 @@ export function AppointmentSection({
     if (field === 'fullName') return validateName(val);
     if (field === 'phone') return validatePhone(val);
     if (field === 'email') return validateOptionalEmail(val);
+    if (field === 'preferredDate' && val) {
+      const selectedDate = new Date(`${val}T00:00:00`);
+      if (!Number.isNaN(selectedDate.getTime()) && selectedDate.getDay() === 6) {
+        return 'The clinic is closed Saturdays. Choose a date Sunday through Friday.';
+      }
+    }
     return '';
   };
 
@@ -522,7 +579,11 @@ export function AppointmentSection({
     if (field === 'treatment') {
       onTreatmentChange?.(nextValue);
     }
-    setValues((prev) => ({ ...prev, [field]: nextValue }));
+    setValues((prev) => ({
+      ...prev,
+      [field]: nextValue,
+      ...(field === 'preferredDate' ? { preferredTime: '' } : {}),
+    }));
     if (errors[field]) {
       const nextErr = validateField(field, nextValue);
       setErrors((prev) => ({ ...prev, [field]: nextErr }));
@@ -539,10 +600,11 @@ export function AppointmentSection({
       fullName: validateName(activeValues.fullName),
       phone: validatePhone(activeValues.phone),
       email: validateOptionalEmail(activeValues.email),
+      preferredDate: validateField('preferredDate', activeValues.preferredDate),
     };
     setErrors(nextErrors);
 
-    const firstInvalidField = ['fullName', 'phone', 'email'].find(
+    const firstInvalidField = ['fullName', 'phone', 'email', 'preferredDate'].find(
       (key) => nextErrors[key]
     );
 
@@ -558,7 +620,7 @@ export function AppointmentSection({
   return (
     <section
       id="appointment"
-      className="border-t border-border-subtle bg-cream py-16 sm:py-20 lg:py-24"
+      className="border-t border-border-subtle bg-ivory py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -579,7 +641,7 @@ export function AppointmentSection({
               exact appointment time.
             </p>
 
-            <div className="mt-8 rounded-2xl border border-border-subtle bg-ivory p-6">
+            <div className="mt-8 rounded-2xl border border-border-subtle bg-cream p-6">
               <h3 className="font-display text-lg font-semibold text-charcoal">
                 Prefer to message directly?
               </h3>
@@ -612,7 +674,7 @@ export function AppointmentSection({
 
           {/* Right Form Card */}
           <Reveal className="lg:col-span-7" delay={0.06}>
-            <div className="rounded-2xl border border-border-subtle bg-ivory/70 p-6 shadow-[0_10px_30px_rgba(37,43,41,0.04)] sm:p-8">
+            <div className="rounded-2xl border border-border-subtle bg-cream p-6 shadow-[0_10px_30px_rgba(37,43,41,0.04)] sm:p-8">
               {CLINIC_CONFIG.formspreeAppointmentId ? (
                 <FormspreeAppointmentForm
                   formId={CLINIC_CONFIG.formspreeAppointmentId}

@@ -8,10 +8,10 @@ import { FloatingActions } from './components/FloatingActions';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
-import { TestimonialsSection } from './components/TestimonialsSection';
 import { TreatmentsSection } from './components/TreatmentsSection';
 import { TrustStrip } from './components/TrustStrip';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
+import { VisitStepsSection } from './components/VisitStepsSection';
 
 const OBSERVED_SECTIONS = ['home', 'about', 'treatments', 'dentists', 'contact'];
 
@@ -58,11 +58,11 @@ export function App() {
           <TreatmentsSection onSelectTreatment={setSelectedTreatment} />
           <WhyChooseUsSection />
           <DentistsSection />
+          <VisitStepsSection />
           <AppointmentSection
             selectedTreatment={selectedTreatment}
             onTreatmentChange={setSelectedTreatment}
           />
-          <TestimonialsSection />
           <ContactSection />
         </main>
 

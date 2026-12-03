@@ -1,68 +1,54 @@
-import { DENTISTS } from '../data/clinicData';
+import { MessageCircle, Phone } from 'lucide-react';
+import {
+  CLINIC_CONFIG,
+  WHATSAPP_MESSAGES,
+  getTelHref,
+  getWhatsAppHref,
+} from '../config/clinic';
 import { Reveal } from './Reveal';
 
 export function DentistsSection() {
   return (
-    <section id="dentists" className="bg-cream py-16 sm:py-20 lg:py-24">
+    <section
+      id="dentists"
+      className="border-y border-border-subtle bg-ivory py-16 sm:py-20 lg:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium tracking-wide text-teal">
-              Our Dentists
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
-              Meet the Clinicians Caring for Your Smile.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-accessible">
-              Meet the team behind your care.
-            </p>
+        <Reveal>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="max-w-2xl lg:col-span-7">
+              <p className="text-sm font-medium tracking-wide text-teal">
+                Your Care Team
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
+                Feel Informed Before Your First Visit.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-accessible">
+                Choosing a dentist is personal. Call or message our clinic to
+                ask who you&apos;ll see, discuss your concerns, and learn what
+                to expect before booking.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+              <a
+                href={getTelHref()}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal px-5 py-3 text-sm font-medium text-cream transition-colors hover:bg-forest"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>Call {CLINIC_CONFIG.phone}</span>
+              </a>
+              <a
+                href={getWhatsAppHref(WHATSAPP_MESSAGES.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-subtle bg-cream px-5 py-3 text-sm font-medium text-forest transition-colors hover:border-teal/50"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Message the Clinic</span>
+              </a>
+            </div>
           </div>
-          <p className="text-xs text-muted-accessible">
-            Placeholder team profiles ready for verified clinic bios &amp; degrees.
-          </p>
         </Reveal>
-
-        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
-          {DENTISTS.map((dentist, idx) => (
-            <Reveal key={dentist.id} delay={idx * 0.06}>
-              <article className="card-hover group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-cream">
-                <div className="overflow-hidden bg-ivory">
-                  <img
-                    src={dentist.image}
-                    alt={dentist.imageAlt}
-                    width={720}
-                    height={900}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-xl font-semibold text-charcoal">
-                    {dentist.name}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-teal">
-                    {dentist.designation}
-                  </p>
-                  <p className="mt-1.5 text-xs font-medium text-muted-accessible">
-                    {dentist.qualifications}
-                  </p>
-
-                  <div className="mt-4 border-t border-border-subtle pt-4">
-                    <p className="text-xs font-semibold tracking-wide text-forest">
-                      Specialization
-                    </p>
-                    <p className="mt-1 text-sm text-charcoal">
-                      {dentist.specialization}
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted-accessible">
-                      {dentist.bio}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );
