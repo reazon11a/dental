@@ -67,50 +67,55 @@ export function TreatmentsSection({ onSelectTreatment }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl">
           <h2 className="font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
-            Complete dental care under one roof.
+            Care for the small things — and the bigger ones.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-accessible">
             Preventive, restorative, and cosmetic care tailored to your needs.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {TREATMENTS.map((treatment) => {
+        <div className="treatment-list mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 sm:gap-y-14 lg:gap-x-14">
+          {TREATMENTS.map((treatment, index) => {
             const Icon = TREATMENT_ICONS[treatment.icon] || Stethoscope;
             return (
-              <article key={treatment.id} className="group flex h-full flex-col">
-                <div className="overflow-hidden rounded-xl bg-ivory">
-                  <img
-                    src={treatment.image}
-                    alt={treatment.imageAlt}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
+              <Reveal key={treatment.id} delay={index * 0.05}>
+                <article className="treatment-card card-hover group flex h-full flex-col">
+                  <div className="overflow-hidden bg-ivory">
+                    <img
+                      src={treatment.image}
+                      alt={treatment.imageAlt}
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      className="aspect-[5/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
 
-                <div className="mt-4 flex flex-1 flex-col">
-                  <h3 className="flex items-center gap-2 font-display text-lg font-semibold leading-snug text-charcoal">
-                    <Icon className="h-4 w-4 shrink-0 text-teal" strokeWidth={2} aria-hidden="true" />
-                    {treatment.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-accessible">
-                    {treatment.shortDescription}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      lastTriggerRef.current = event.currentTarget;
-                      setSelected(treatment);
-                    }}
-                    className="mt-2 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-forest underline decoration-teal/40 underline-offset-4 transition-colors hover:text-teal hover:decoration-teal"
-                  >
-                    <span>Details</span>
-                    <span className="visually-hidden">about {treatment.title}</span>
-                  </button>
-                </div>
-              </article>
+                  <div className="mt-4 flex flex-1 flex-col">
+                    <p className="eyebrow mb-2 text-muted">
+                      {String(index + 1).padStart(2, '0')} / {String(TREATMENTS.length).padStart(2, '0')}
+                    </p>
+                    <h3 className="flex items-center gap-2 font-display text-2xl leading-snug text-charcoal">
+                      <Icon className="h-4 w-4 shrink-0 text-teal" strokeWidth={1.8} aria-hidden="true" />
+                      {treatment.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-accessible">
+                      {treatment.shortDescription}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        lastTriggerRef.current = event.currentTarget;
+                        setSelected(treatment);
+                      }}
+                      className="mt-2 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-forest underline decoration-teal/40 underline-offset-4 transition-colors hover:text-teal hover:decoration-teal"
+                    >
+                      <span>Details</span>
+                      <span className="visually-hidden">about {treatment.title}</span>
+                    </button>
+                  </div>
+                </article>
+              </Reveal>
             );
           })}
         </div>

@@ -52,7 +52,7 @@ export function Navbar({ activeSection }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
+      className={`site-header sticky top-0 z-40 transition-colors duration-300 ${
         scrolled
           ? 'border-b border-border-subtle bg-cream/95 shadow-[0_1px_12px_rgba(37,43,41,0.04)] backdrop-blur-sm'
           : 'border-b border-transparent bg-cream'
@@ -150,7 +150,7 @@ export function Navbar({ activeSection }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ type: 'spring', stiffness: 280, damping: 30 }}
               className="fixed inset-0 z-40 bg-charcoal/25 backdrop-blur-[2px] lg:hidden"
               onClick={() => setMobileOpen(false)}
               aria-hidden="true"
@@ -163,8 +163,8 @@ export function Navbar({ activeSection }) {
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-3 top-3 z-50 max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-border-subtle bg-cream p-5 shadow-[0_18px_48px_rgba(15,47,44,0.16)] lg:hidden"
+              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+              className="fixed inset-x-3 top-3 z-50 max-h-[calc(100dvh-1.5rem)] overflow-y-auto border border-border-subtle bg-cream p-5 lg:hidden"
             >
               <div className="flex items-center justify-between border-b border-border-subtle pb-4">
                 <ClinicLogo />
@@ -184,14 +184,17 @@ export function Navbar({ activeSection }) {
 
               <nav aria-label="Mobile" className="mt-4">
                 <ul className="space-y-1">
-                  {NAV_LINKS.map((link) => {
+                  {NAV_LINKS.map((link, index) => {
                     const isCurrent = `#${activeSection}` === link.href;
                     return (
                       <li key={link.href}>
-                        <a
+                        <motion.a
                           href={link.href}
                           onClick={handleLinkClick}
                           aria-current={isCurrent ? 'page' : undefined}
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ type: 'spring', stiffness: 180, damping: 22, delay: index * 0.05 }}
                           className={`flex min-h-12 items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium transition-colors ${
                             isCurrent
                               ? 'bg-ivory text-forest'
@@ -205,7 +208,7 @@ export function Navbar({ activeSection }) {
                               aria-hidden="true"
                             />
                           )}
-                        </a>
+                        </motion.a>
                       </li>
                     );
                   })}

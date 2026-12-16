@@ -1,7 +1,4 @@
 import aboutConsultationImg from '../assets/images/about-consultation.webp';
-import dentist1Img from '../assets/images/dentist-1.webp';
-import dentist2Img from '../assets/images/dentist-2.webp';
-import dentist3Img from '../assets/images/dentist-3.webp';
 import treatmentGeneralImg from '../assets/images/treatment-general.webp';
 import treatmentWhiteningImg from '../assets/images/treatment-whitening.webp';
 import treatmentImplantsImg from '../assets/images/treatment-implants.webp';
@@ -20,7 +17,7 @@ export const HERO_IMAGE = {
 
 export const ABOUT_IMAGE = {
   src: aboutConsultationImg,
-  alt: 'Dentist reviewing digital panoramic dental imaging with a patient during a calm consultation',
+  alt: 'Dentist and patient reviewing a dental image during a consultation',
   width: 1000,
   height: 800,
 };
@@ -29,34 +26,34 @@ export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Treatments', href: '#treatments' },
-  { label: 'Our Dentists', href: '#dentists' },
+  { label: 'Prices & FAQs', href: '#pricing' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const TRUST_INDICATORS = [
   {
-    id: 'professionals',
-    title: 'Experienced Dental Professionals',
-    description: 'Thoughtful clinical judgment tailored to your long-term oral health.',
-    icon: 'UserCheck',
-  },
-  {
-    id: 'technology',
-    title: 'Modern Dental Technology',
-    description: 'Digital diagnostics and low-dose imaging for clear, precise care.',
-    icon: 'ScanLine',
-  },
-  {
-    id: 'patient-care',
-    title: 'Patient-Focused Care',
-    description: 'Unhurried appointments with transparent explanations at every step.',
+    id: 'care',
+    title: 'Care tailored to you',
+    description: 'Dental care and guidance shaped around your needs.',
     icon: 'HeartHandshake',
   },
   {
-    id: 'environment',
-    title: 'Comfortable Environment',
-    description: 'A calm, quiet clinic designed to help you feel completely at ease.',
+    id: 'treatments',
+    title: 'A range of treatments',
+    description: 'Preventive, restorative, and cosmetic dental services.',
     icon: 'Sparkles',
+  },
+  {
+    id: 'communication',
+    title: 'Clear explanations',
+    description: 'Understand your options and what to expect at each visit.',
+    icon: 'MessageSquareText',
+  },
+  {
+    id: 'location',
+    title: 'Conveniently located',
+    description: 'Find Laxmi Dental Clinic in Birtamod, near Gauley Hotel.',
+    icon: 'MapPin',
   },
 ];
 
@@ -65,15 +62,15 @@ export const TREATMENTS = [
     id: 'general-dentistry',
     title: 'General Dentistry',
     shortDescription:
-      'Checkups, digital X-rays, and tooth-colored fillings for everyday oral health.',
+      'Checkups, preventive guidance, and care for common dental concerns.',
     fullDescription:
-      'Routine checkups are the foundation of lasting oral health. We take time to examine your teeth, gums, and bite carefully using low-radiation digital imaging, catching small concerns early and building a clear, conservative care plan.',
+      'A general dental visit is a chance to discuss concerns, check your teeth and gums, and talk through ways to look after your oral health. Your dentist can explain any recommended next steps.',
     highlights: [
-      'Comprehensive exams and digital diagnostics',
-      'Natural-looking composite fillings',
-      'Personalized preventive hygiene guidance',
+      'Dental checkups and assessments',
+      'Advice on everyday oral care',
+      'Discussion of appropriate treatment options',
     ],
-    duration: '45–60 min visit',
+    duration: 'Discuss with the clinic',
     image: treatmentGeneralImg,
     imageAlt: 'Dentist gently examining a patient in a bright clinical setting',
     icon: 'Stethoscope',
@@ -82,15 +79,15 @@ export const TREATMENTS = [
     id: 'teeth-whitening',
     title: 'Teeth Whitening',
     shortDescription:
-      'Professional whitening tailored to your smile and sensitivity.',
+      'Discuss professional options for a brighter smile with a dentist.',
     fullDescription:
-      'Whether preparing for a milestone or refreshing your everyday confidence, our dentist-supervised whitening systems are tailored to your natural tooth shade and sensitivity profile for even, predictable results.',
+      'A dentist can assess your teeth and discuss whether whitening is suitable for you. Treatment options, expected results, and possible sensitivity can vary from person to person.',
     highlights: [
-      'Desensitizing pre-treatment conditioning',
-      'In-clinic and custom take-home tray options',
-      'Natural, balanced shade progression',
+      'Assessment of your teeth and current shade',
+      'Discussion of suitable whitening options',
+      'Advice on expectations and aftercare',
     ],
-    duration: '60 min session',
+    duration: 'Discuss with the clinic',
     image: treatmentWhiteningImg,
     imageAlt: 'Natural bright healthy smile showcasing even tooth shade',
     icon: 'Sun',
@@ -99,15 +96,15 @@ export const TREATMENTS = [
     id: 'dental-implants',
     title: 'Dental Implants',
     shortDescription:
-      'Stable, natural-looking tooth replacement planned with 3D imaging.',
+      'Explore tooth replacement options for one or more missing teeth.',
     fullDescription:
-      'Missing teeth can affect both comfort and jaw alignment. Using 3D CBCT planning, we guide implant placement with high precision so your final custom crown integrates seamlessly with surrounding teeth.',
+      'Dental implants may be an option for replacing missing teeth. A dentist can assess your oral health, explain possible treatment steps, and discuss whether implants or another option may suit your needs.',
     highlights: [
-      '3D CBCT-guided surgical planning',
-      'Custom color-matched ceramic crowns',
-      'Single-tooth and multi-tooth restoration options',
+      'Assessment and treatment planning',
+      'Discussion of tooth replacement options',
+      'Clear next steps based on your needs',
     ],
-    duration: 'Staged care plan',
+    duration: 'Discuss with the clinic',
     image: treatmentImplantsImg,
     imageAlt: 'Precision ceramic dental implant crown restoration model',
     icon: 'Layers',
@@ -116,15 +113,15 @@ export const TREATMENTS = [
     id: 'root-canal-treatment',
     title: 'Root Canal Treatment',
     shortDescription:
-      'Relieve infection and preserve your natural tooth with gentle care.',
+      'Assessment and treatment options for a damaged or infected tooth.',
     fullDescription:
-      'Modern root canal care feels much like a routine filling. With effective local anesthesia, magnification, and thorough disinfection, we calm inflamed tissue and protect the tooth for years to come.',
+      'If a tooth is painful or infected, a dentist can examine it and explain whether root canal treatment may help preserve it. The recommended approach depends on the tooth and your individual circumstances.',
     highlights: [
-      'Thorough local numbing for calm comfort',
-      '3D root morphology assessment',
-      'Protective crown planning when indicated',
+      'Assessment of the affected tooth',
+      'Discussion of treatment options',
+      'Advice about follow-up care',
     ],
-    duration: '60–90 min visit',
+    duration: 'Discuss with the clinic',
     image: treatmentRootCanalImg,
     imageAlt: 'Clinician reviewing 3D dental root imaging on a diagnostic display',
     icon: 'ShieldCheck',
@@ -133,15 +130,15 @@ export const TREATMENTS = [
     id: 'orthodontics-and-braces',
     title: 'Orthodontics and Braces',
     shortDescription:
-      'Clear aligners and braces to improve alignment and bite.',
+      'Discuss options for improving tooth alignment and your bite.',
     fullDescription:
-      'Well-aligned teeth are easier to clean and place less strain on your jaw. We offer discreet clear aligners alongside streamlined fixed braces, mapped with digital scans instead of messy putty impressions.',
+      'Orthodontic treatment can help address tooth alignment and bite concerns. A consultation can help you understand the available approaches, what treatment may involve, and whether it is right for you.',
     highlights: [
-      'Digital 3D bite scanning',
-      'Clear aligner and low-profile ceramic options',
-      'Dedicated retention guidance after treatment',
+      'Assessment of tooth alignment and bite',
+      'Discussion of suitable treatment approaches',
+      'Information about treatment and follow-up',
     ],
-    duration: 'Consultation: 45 min',
+    duration: 'Discuss with the clinic',
     image: treatmentOrthodonticsImg,
     imageAlt: 'Patient smiling naturally wearing discreet ceramic orthodontic braces',
     icon: 'Smile',
@@ -150,15 +147,15 @@ export const TREATMENTS = [
     id: 'cosmetic-dentistry',
     title: 'Cosmetic Dentistry',
     shortDescription:
-      'Subtle veneers and bonding for a balanced, natural-looking smile.',
+      'Talk through options for the appearance of your teeth and smile.',
     fullDescription:
-      'Great cosmetic dentistry never looks artificial. We evaluate facial proportions, tooth texture, and shade nuances to refine chipped edges, gaps, or uneven contours while preserving healthy enamel.',
+      'If you would like to change the appearance of your smile, a dentist can discuss options such as veneers or bonding where appropriate. Recommendations depend on your teeth, goals, and oral health.',
     highlights: [
-      'Conservative porcelain veneers and edge bonding',
-      'Digital smile preview before treatment begins',
-      'Natural translucency and lifelike finish',
+      'Discussion of your goals and concerns',
+      'Review of appropriate treatment options',
+      'A plan based on your oral health',
     ],
-    duration: 'Custom consultation',
+    duration: 'Discuss with the clinic',
     image: treatmentCosmeticImg,
     imageAlt: 'Close-up of natural cosmetic dental veneers and balanced smile aesthetics',
     icon: 'Sparkles',
@@ -167,15 +164,15 @@ export const TREATMENTS = [
     id: 'dental-cleaning-and-scaling',
     title: 'Dental Cleaning and Scaling',
     shortDescription:
-      'Comfortable cleanings to remove plaque and support gum health.',
+      'Cleaning and guidance to help care for your teeth and gums.',
     fullDescription:
-      'Our hygienists pair warm-water ultrasonic instruments with careful hand scaling to clean along and beneath the gumline comfortably, keeping inflammation away and leaving teeth feeling smooth.',
+      'A dental cleaning can remove buildup from the teeth and support gum health. The type of cleaning recommended depends on your needs and can be discussed during your visit.',
     highlights: [
-      'Gentle ultrasonic plaque and calculus removal',
-      'Gum health assessment at every visit',
-      'Targeted polishing and home-care tips',
+      'Assessment of your oral hygiene needs',
+      'Cleaning appropriate to your teeth and gums',
+      'Guidance on home care',
     ],
-    duration: '45 min visit',
+    duration: 'Discuss with the clinic',
     image: treatmentCleaningImg,
     imageAlt: 'Minimalist bamboo oral hygiene tools beside fresh eucalyptus leaves on warm white surface',
     icon: 'Droplets',
@@ -184,17 +181,17 @@ export const TREATMENTS = [
     id: 'tooth-extraction',
     title: 'Tooth Extraction',
     shortDescription:
-      'Gentle tooth and wisdom-tooth removal with clear aftercare.',
+      'Assessment and removal of a tooth when extraction is needed.',
     fullDescription:
-      'When a tooth cannot be saved or wisdom teeth threaten neighboring roots, we plan each extraction with 3D imaging and gentle techniques designed to minimize tissue trauma and support smooth healing.',
+      'If a tooth needs to be removed, a dentist can explain why extraction is recommended, what the procedure may involve, and how to care for the area afterward.',
     highlights: [
-      'Detailed X-ray and CBCT nerve mapping',
-      'Calm comfort and unhurried numbing protocol',
-      'Written recovery guide and follow-up check-in',
+      'Assessment of the tooth and surrounding area',
+      'Explanation of the procedure and options',
+      'Aftercare instructions',
     ],
-    duration: '45–60 min visit',
+    duration: 'Discuss with the clinic',
     image: treatmentExtractionImg,
-    imageAlt: 'Dentist reviewing a 3D CBCT scan on a tablet prior to treatment',
+    imageAlt: 'Dentist reviewing a dental scan before discussing treatment',
     icon: 'Activity',
   },
 ];
@@ -209,90 +206,31 @@ export const WHY_CHOOSE_US = [
   },
   {
     id: 'modern-equipment',
-    title: 'Modern equipment',
+    title: 'Preventive dental care',
     description:
-      'Digital scans and low-dose imaging support precise planning.',
+      'Regular checkups and practical guidance can help support long-term oral health.',
     icon: 'Cpu',
   },
   {
     id: 'hygiene',
-    title: 'Hygiene and sterilization',
+    title: 'Careful attention to hygiene',
     description:
-      'Careful sterilization and hygiene protocols guide every visit.',
+      'Oral hygiene and prevention are an important part of every dental care plan.',
     icon: 'ShieldCheck',
   },
   {
     id: 'transparency',
     title: 'Transparent communication',
     description:
-      'Understand your options, images, and expected costs.',
+      'Get clear explanations of treatment options and next steps.',
     icon: 'MessageSquareText',
   },
   {
     id: 'comfort',
-    title: 'Comfortable treatment experience',
+    title: 'A thoughtful visit',
     description:
-      'A calm pace and gentle care help you feel at ease.',
+      'Ask questions and discuss your concerns with the clinic team.',
     icon: 'Feather',
-  },
-];
-
-// Placeholder dentist profiles designed for effortless replacement by the clinic owner.
-export const DENTISTS = [
-  {
-    id: 'dentist-1',
-    name: 'Nurse Prajina',
-    designation: 'Lead General & Cosmetic Dentist',
-    qualifications: '[Placeholder: DDS, University Dental School]',
-    specialization: 'Preventive Care, Minimal-Prep Veneers & Restorative Dentistry',
-    bio: 'Focuses on conservative, enamel-preserving treatments and calm communication for patients who appreciate unhurried care.',
-    image: dentist1Img,
-    imageAlt: 'Portrait of Dr. Elena Rostova in teal clinical scrubs',
-  },
-  {
-    id: 'dentist-2',
-    name: 'Dr. sudarsan',
-    designation: 'Implant & Endodontic Clinician',
-    qualifications: '[Placeholder: DMD, Residency in Oral Surgery & Endodontics]',
-    specialization: 'Dental Implants, Root Canal Therapy & Gentle Extractions',
-    bio: 'Combines 3D digital planning with meticulous pain management to make complex restorative procedures straightforward.',
-    image: dentist2Img,
-    imageAlt: 'Portrait of Dr. Aarav Mehta in a white clinical coat',
-  },
-  {
-    id: 'dentist-3',
-    name: 'Dr. Praju',
-    designation: 'Orthodontics & Preventive Specialist',
-    qualifications: '[Placeholder: DDS, MS in Orthodontics]',
-    specialization: 'Clear Aligners, Ceramic Braces & Bite Harmony',
-    bio: 'Designs individualized orthodontic plans for teens and adults, balancing healthy jaw function with natural smile esthetics.',
-    image: dentist3Img,
-    imageAlt: 'Portrait of Dr. Claire Alvarez smiling in a white lab coat',
-  },
-];
-
-// Sample placeholder testimonials for the clinic owner to replace with genuine patient feedback.
-export const TESTIMONIALS = [
-  {
-    id: 'testimonial-1',
-    quote:
-      'From the quiet waiting space to the way every X-ray was explained on screen, I never felt rushed. It was the calmest dental appointment I have ever had.',
-    author: 'Sample Patient — Reazon Poudel',
-    treatment: 'General Checkup & Cleaning',
-  },
-  {
-    id: 'testimonial-2',
-    quote:
-      'I had put off fixing a chipped front tooth for years out of nervousness. The team walked me through every option honestly and the final result looks completely natural.',
-    author: 'Sample Patient — Bishesh Dhakal.',
-    treatment: 'Cosmetic Bonding',
-  },
-  {
-    id: 'testimonial-3',
-    quote:
-      'Booking was simple, pricing was shared clearly up front, and the hygienist checked in throughout my scaling to make sure I stayed comfortable.',
-    author: 'Sample Patient — Pranesh Pokharel',
-    treatment: 'Dental Hygiene & Whitening',
   },
 ];
 
@@ -312,7 +250,6 @@ export const PREFERRED_TIMES = [
 ];
 
 export const OPENING_HOURS = [
-  { days: 'Sunday – Thursday', hours: '8:30 AM – 6:00 PM' },
-  { days: 'Friday', hours: '9:00 AM – 2:00 PM' },
-  { days: 'Saturday', hours: 'Closed' },
+  { days: 'Sunday – Friday', hours: '8:30 AM – 6:00 PM' },
+  { days: 'Saturday', hours: '9:00 AM – 2:00 PM' },
 ];

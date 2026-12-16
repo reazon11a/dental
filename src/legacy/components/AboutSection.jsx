@@ -1,11 +1,12 @@
+import { motion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { ABOUT_IMAGE } from '../data/clinicData';
 import { Reveal } from './Reveal';
 
 const CLINIC_PILLARS = [
-  'Clear, unhurried consultations',
-  'Strict sterilization standards',
-  'Modern digital imaging',
+  'Preventive and general dental care',
+  'Restorative, orthodontic, and cosmetic treatments',
+  'Clear explanations to help you choose your next steps',
 ];
 
 export function AboutSection() {
@@ -38,16 +39,20 @@ export function AboutSection() {
             </p>
 
             <ul className="mt-6 space-y-2.5">
-              {CLINIC_PILLARS.map((point) => (
-                <li
+              {CLINIC_PILLARS.map((point, index) => (
+                <motion.li
                   key={point}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ type: 'spring', stiffness: 100, damping: 20, delay: index * 0.05 }}
                   className="flex items-start gap-2.5 text-sm text-charcoal sm:text-base"
                 >
                   <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ivory text-teal">
                     <Check className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
                   </span>
                   <span>{point}</span>
-                </li>
+                </motion.li>
               ))}
             </ul>
 

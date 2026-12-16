@@ -3,17 +3,16 @@ import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
 import { AppointmentSection } from './components/AppointmentSection';
 import { ContactSection } from './components/ContactSection';
-import { DentistsSection } from './components/DentistsSection';
 import { FloatingActions } from './components/FloatingActions';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { LocalSearchSection } from './components/LocalSearchSection';
 import { Navbar } from './components/Navbar';
-import { TestimonialsSection } from './components/TestimonialsSection';
 import { TreatmentsSection } from './components/TreatmentsSection';
 import { TrustStrip } from './components/TrustStrip';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
 
-const OBSERVED_SECTIONS = ['home', 'about', 'treatments', 'dentists', 'contact'];
+const OBSERVED_SECTIONS = ['home', 'about', 'treatments', 'pricing', 'contact'];
 
 export function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -57,12 +56,11 @@ export function App() {
           <AboutSection />
           <TreatmentsSection onSelectTreatment={setSelectedTreatment} />
           <WhyChooseUsSection />
-          <DentistsSection />
+          <LocalSearchSection />
           <AppointmentSection
             selectedTreatment={selectedTreatment}
             onTreatmentChange={setSelectedTreatment}
           />
-          <TestimonialsSection />
           <ContactSection />
         </main>
 

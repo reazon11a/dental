@@ -314,7 +314,7 @@ function AppointmentFormFields({
             required
             autoComplete="tel"
             enterKeyHint="next"
-            placeholder="+977 9814981693"
+            placeholder="+977 9804921218"
             value={values.phone}
             onChange={(e) => onFieldChange('phone', e.target.value)}
             onBlur={() => onFieldBlur('phone')}

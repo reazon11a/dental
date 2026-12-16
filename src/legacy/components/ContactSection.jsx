@@ -23,7 +23,7 @@ export function ContactSection() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-accessible">
             Reach us by phone, WhatsApp, or email, or find directions directly
-            to our clinic suite.
+            to our clinic near Gauley Hotel in Birtamod.
           </p>
         </Reveal>
 

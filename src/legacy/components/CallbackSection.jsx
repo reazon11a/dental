@@ -270,7 +270,7 @@ function CallbackFormFields({
             required
             autoComplete="tel"
             enterKeyHint="next"
-            placeholder="+1 (555) 234-5678"
+            placeholder={CLINIC_CONFIG.phone}
             value={values.phone}
             onChange={(e) => onFieldChange('phone', e.target.value)}
             onBlur={() => onFieldBlur('phone')}

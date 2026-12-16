@@ -1,116 +1,194 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Calendar, Clock, MapPin, Phone } from 'lucide-react';
+import { lazy, Suspense, useLayoutEffect, useRef } from 'react';
+import { ArrowDownRight, Calendar, Clock, MapPin, Phone } from 'lucide-react';
 import {
   CLINIC_CONFIG,
   getDirectionsHref,
   getTelHref,
 } from '../config/clinic';
 import { HERO_IMAGE, OPENING_HOURS } from '../data/clinicData';
+import { loadAnimations } from '../utils/loadAnimations';
+
+const ThreeTooth = lazy(() =>
+  import('./ThreeTooth').then((module) => ({ default: module.ThreeTooth })),
+);
 
 export function HeroSection() {
+  const heroRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const hero = heroRef.current;
+    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    let cancelled = false;
+    let revertAnimation = () => {};
+
+    loadAnimations()
+      .then(({ gsap }) => {
+        if (cancelled) return;
+        const context = gsap.context(() => {
+          const intro = gsap.timeline({
+            defaults: { ease: 'power3.out', duration: 0.8 },
+          });
+
+          intro
+            .fromTo(
+              '.hero-eyebrow',
+              { autoAlpha: 0, y: 12 },
+              { autoAlpha: 1, y: 0 },
+            )
+            .fromTo(
+              '.hero-title-line',
+              { autoAlpha: 0, yPercent: 70, rotate: 2 },
+              {
+                autoAlpha: 1,
+                yPercent: 0,
+                rotate: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: 'back.out(1.15)',
+              },
+              '-=0.48',
+            )
+            .fromTo(
+              '.hero-description',
+              { autoAlpha: 0, y: 16 },
+              { autoAlpha: 1, y: 0, duration: 0.65 },
+              '-=0.5',
+            )
+            .fromTo(
+              '.hero-actions > *',
+              { autoAlpha: 0, y: 12 },
+              { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.55 },
+              '-=0.42',
+            )
+            .fromTo(
+              '.hero-meta > div',
+              { autoAlpha: 0, y: 10 },
+              { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.5 },
+              '-=0.3',
+            )
+            .fromTo(
+              '.hero-portrait',
+              { autoAlpha: 0, y: 28, scale: 0.97 },
+              { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'power3.out' },
+              0.16,
+            );
+        }, hero);
+        revertAnimation = () => context.revert();
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          console.error('Unable to load the dental hero animations.', error);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      revertAnimation();
+    };
+  }, []);
+
   return (
-    <section id="home" className="on-dark relative overflow-hidden bg-deep text-cream">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-end gap-10 pt-12 lg:grid-cols-12 lg:gap-12 lg:pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="pb-4 lg:col-span-7 lg:pb-20"
-          >
-            <h1 className="font-display text-[2.6rem] font-bold leading-[1.04] text-white sm:text-6xl lg:text-[4.5rem]">
-              Your smile deserves the best care.
-            </h1>
+    <section ref={heroRef} id="home" className="relative overflow-hidden bg-cream text-charcoal">
+      <div className="hero-grid mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <div className="hero-copy lg:col-span-7">
+          <p className="hero-eyebrow eyebrow mb-7 inline-flex items-center gap-2 text-teal">
+            <span className="h-px w-7 bg-teal" aria-hidden="true" />
+            Dental care in Birtamod
+          </p>
 
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-mint/85">
-              Modern dentistry, personal attention, and comfortable treatment
-              at {CLINIC_CONFIG.name}.
-            </p>
+          <h1 className="hero-title font-display">
+            <span className="hero-title-line">Dentistry for</span>
+            <br />
+            <span className="hero-title-line">
+              the <em>way you live.</em>
+            </span>
+          </h1>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href="#appointment"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-glow px-7 py-3 text-base font-semibold text-deep transition-colors hover:bg-white"
-              >
-                <Calendar className="h-4 w-4" aria-hidden="true" />
-                <span>Book an appointment</span>
-              </a>
-              <a
-                href="#treatments"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3 text-base font-medium text-white transition-colors hover:border-glow hover:text-glow"
-              >
-                <span>See treatments</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+          <p className="hero-description mt-7 max-w-lg text-base leading-relaxed text-muted-accessible sm:text-lg">
+            From regular checkups to restorative care, we take time to
+            understand what your teeth need — and explain each option clearly.
+          </p>
+
+          <div className="hero-actions mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#appointment"
+              className="inline-flex min-h-12 items-center justify-center gap-2 border border-teal bg-teal px-5 py-3 text-sm font-semibold text-cream transition-colors hover:bg-forest"
+            >
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span>Request an appointment</span>
+            </a>
+            <a
+              href="#treatments"
+              className="inline-flex min-h-12 items-center gap-2 border border-border-subtle px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:border-charcoal"
+            >
+              <span>Explore care</span>
+              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <dl className="hero-meta mt-12 grid max-w-2xl grid-cols-1 gap-5 border-t border-border-subtle pt-5 text-muted-accessible sm:grid-cols-3">
+            <div>
+              <dt className="flex items-center gap-2 text-teal">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                Open
+              </dt>
+              <dd className="mt-2 leading-relaxed">
+                {OPENING_HOURS.map((row) => (
+                  <span key={row.days} className="block">
+                    {row.days} · {row.hours}
+                  </span>
+                ))}
+              </dd>
             </div>
-
-            <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-6 text-sm sm:grid-cols-3 sm:gap-x-8">
-              <div className="col-span-2 sm:col-span-1">
-                <dt className="flex items-center gap-2 font-medium text-glow">
-                  <Clock className="h-4 w-4" aria-hidden="true" />
-                  Hours
-                </dt>
-                <dd className="mt-1.5 leading-relaxed text-mint/85">
-                  {OPENING_HOURS.map((row) => (
-                    <span key={row.days} className="block">
-                      {row.days}: {row.hours}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-              <div>
-                <dt className="flex items-center gap-2 font-medium text-glow">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  Call
-                </dt>
-                <dd className="mt-1.5">
-                  <a
-                    href={getTelHref()}
-                    className="inline-flex min-h-11 items-center text-white underline decoration-white/30 underline-offset-4 hover:decoration-glow"
-                  >
-                    {CLINIC_CONFIG.phone}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="flex items-center gap-2 font-medium text-glow">
-                  <MapPin className="h-4 w-4" aria-hidden="true" />
-                  Find us
-                </dt>
-                <dd className="mt-1.5">
-                  <a
-                    href={getDirectionsHref()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-white underline decoration-white/30 underline-offset-4 hover:decoration-glow"
-                  >
-                    Get directions
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
-            <figure className="mx-auto max-w-md overflow-hidden rounded-t-[999px] bg-forest lg:max-w-none">
-              <img
-                src={HERO_IMAGE.src}
-                alt={HERO_IMAGE.alt}
-                width={HERO_IMAGE.width}
-                height={HERO_IMAGE.height}
-                fetchPriority="high"
-                loading="eager"
-                decoding="sync"
-                className="aspect-[4/5] w-full object-cover"
-              />
-            </figure>
-          </motion.div>
+            <div>
+              <dt className="flex items-center gap-2 text-teal">
+                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                Call us
+              </dt>
+              <dd className="mt-2">
+                <a href={getTelHref()} className="text-charcoal underline decoration-border-subtle underline-offset-4">
+                  {CLINIC_CONFIG.phone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="flex items-center gap-2 text-teal">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                Find us
+              </dt>
+              <dd className="mt-2">
+                <a
+                  href={getDirectionsHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-charcoal underline decoration-border-subtle underline-offset-4"
+                >
+                  Near Gauley Hotel
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
+
+        <figure className="hero-portrait lg:col-span-5">
+          <img
+            src={HERO_IMAGE.src}
+            alt={HERO_IMAGE.alt}
+            width={HERO_IMAGE.width}
+            height={HERO_IMAGE.height}
+            fetchPriority="high"
+            loading="eager"
+            decoding="sync"
+            className="aspect-4/5 w-full rounded-t-[999px] object-cover"
+          />
+          <figcaption className="hero-image-label">A visit to Laxmi Dental</figcaption>
+          <Suspense fallback={null}>
+            <ThreeTooth />
+          </Suspense>
+        </figure>
       </div>
     </section>
   );
