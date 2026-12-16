@@ -3,7 +3,7 @@ import { ABOUT_IMAGE } from '../data/clinicData';
 import { Reveal } from './Reveal';
 
 const CLINIC_PILLARS = [
-  'Preventive and general dental care',
+  'Preventive & general dental care',
   'Restorative, orthodontic, and cosmetic treatments',
   'Clear explanations to help you choose your next steps',
 ];
