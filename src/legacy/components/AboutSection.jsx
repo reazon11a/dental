@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { ABOUT_IMAGE } from '../data/clinicData';
 import { Reveal } from './Reveal';
@@ -23,7 +22,7 @@ export function AboutSection() {
                 width={ABOUT_IMAGE.width}
                 height={ABOUT_IMAGE.height}
                 loading="lazy"
-                className="aspect-[5/4] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.02]"
+                className="aspect-5/4 w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.02]"
               />
             </div>
           </Reveal>
@@ -39,20 +38,18 @@ export function AboutSection() {
             </p>
 
             <ul className="mt-6 space-y-2.5">
-              {CLINIC_PILLARS.map((point, index) => (
-                <motion.li
+                {CLINIC_PILLARS.map((point, index) => (
+                <Reveal
                   key={point}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ type: 'spring', stiffness: 100, damping: 20, delay: index * 0.05 }}
+                  as="li"
+                  delay={index * 0.05}
                   className="flex items-start gap-2.5 text-sm text-charcoal sm:text-base"
                 >
                   <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ivory text-teal">
                     <Check className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
                   </span>
                   <span>{point}</span>
-                </motion.li>
+                </Reveal>
               ))}
             </ul>
 

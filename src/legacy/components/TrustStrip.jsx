@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
 import { HeartHandshake, MapPin, MessageSquareText, Sparkles } from 'lucide-react';
 import { TRUST_INDICATORS } from '../data/clinicData';
+import { Reveal } from './Reveal';
 
 const ICON_MAP = { HeartHandshake, Sparkles, MessageSquareText, MapPin };
 
@@ -12,12 +12,10 @@ export function TrustStrip() {
           {TRUST_INDICATORS.map((item, index) => {
             const Icon = ICON_MAP[item.icon];
             return (
-              <motion.li
+              <Reveal
                 key={item.id}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ type: 'spring', stiffness: 100, damping: 20, delay: index * 0.05 }}
+                as="li"
+                delay={index * 0.05}
                 className="lg:border-l lg:border-teal/20 lg:px-7 lg:first:border-l-0 lg:first:pl-0"
               >
                 <Icon className="h-6 w-6 text-teal" strokeWidth={1.75} aria-hidden="true" />
@@ -27,7 +25,7 @@ export function TrustStrip() {
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-accessible">
                   {item.description}
                 </p>
-              </motion.li>
+              </Reveal>
             );
           })}
         </ul>

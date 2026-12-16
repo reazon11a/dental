@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   Cpu,
   Feather,
@@ -7,6 +6,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { WHY_CHOOSE_US } from '../data/clinicData';
+import { Reveal } from './Reveal';
 
 const PILLAR_ICONS = { HeartHandshake, Cpu, ShieldCheck, MessageSquareText, Feather };
 
@@ -30,12 +30,10 @@ export function WhyChooseUsSection() {
             {WHY_CHOOSE_US.map((item, index) => {
               const Icon = PILLAR_ICONS[item.icon] || ShieldCheck;
               return (
-                <motion.li
+                <Reveal
                   key={item.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ type: 'spring', stiffness: 100, damping: 20, delay: index * 0.05 }}
+                  as="li"
+                  delay={index * 0.05}
                   className="border-t border-white/15 pt-5"
                 >
                   <Icon className="h-6 w-6 text-glow" strokeWidth={1.75} aria-hidden="true" />
@@ -45,7 +43,7 @@ export function WhyChooseUsSection() {
                   <p className="mt-2 text-sm leading-relaxed text-mint/80">
                     {item.description}
                   </p>
-                </motion.li>
+                </Reveal>
               );
             })}
           </ul>

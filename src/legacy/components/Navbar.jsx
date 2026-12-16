@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import {
   CLINIC_CONFIG,
@@ -48,6 +47,7 @@ export function Navbar({ activeSection }) {
 
   const handleLinkClick = () => {
     setMobileOpen(false);
+    menuButtonRef.current?.focus();
   };
 
   return (
@@ -83,7 +83,7 @@ export function Navbar({ activeSection }) {
                     aria-current={isCurrent ? 'page' : undefined}
                     className={`inline-flex min-h-11 items-center rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                       isCurrent
-                        ? 'text-forest underline decoration-teal decoration-2 underline-offset-[10px]'
+                        ? 'text-forest underline decoration-teal decoration-2 underline-offset-10'
                         : 'text-charcoal/85 hover:text-teal'
                     }`}
                   >
@@ -143,114 +143,111 @@ export function Navbar({ activeSection }) {
       </div>
 
       {/* Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 30 }}
-              className="fixed inset-0 z-40 bg-charcoal/25 backdrop-blur-[2px] lg:hidden"
-              onClick={() => setMobileOpen(false)}
-              aria-hidden="true"
-            />
-            <motion.div
-              id="mobile-navigation-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Mobile navigation"
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-              className="fixed inset-x-3 top-3 z-50 max-h-[calc(100dvh-1.5rem)] overflow-y-auto border border-border-subtle bg-cream p-5 lg:hidden"
+      <>
+        <div
+          className={`fixed inset-0 z-40 bg-charcoal/25 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
+            mobileOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
+          onClick={handleLinkClick}
+          aria-hidden="true"
+        />
+        <div
+          id="mobile-navigation-drawer"
+          role={mobileOpen ? 'dialog' : undefined}
+          aria-modal={mobileOpen || undefined}
+          aria-label="Mobile navigation"
+          aria-hidden={!mobileOpen}
+          inert={!mobileOpen}
+          className={`fixed inset-x-3 top-3 z-50 max-h-[calc(100dvh-1.5rem)] overflow-y-auto border border-border-subtle bg-cream p-5 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] lg:hidden ${
+            mobileOpen
+              ? 'translate-y-0 opacity-100'
+              : 'pointer-events-none -translate-y-3 opacity-0'
+          }`}
+        >
+          <div className="flex items-center justify-between border-b border-border-subtle pb-4">
+            <ClinicLogo />
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                menuButtonRef.current?.focus();
+              }}
+              aria-label="Close navigation menu"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border-subtle bg-ivory text-charcoal"
             >
-              <div className="flex items-center justify-between border-b border-border-subtle pb-4">
-                <ClinicLogo />
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    menuButtonRef.current?.focus();
-                  }}
-                  aria-label="Close navigation menu"
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border-subtle bg-ivory text-charcoal"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
 
-              <nav aria-label="Mobile" className="mt-4">
-                <ul className="space-y-1">
-                  {NAV_LINKS.map((link, index) => {
-                    const isCurrent = `#${activeSection}` === link.href;
-                    return (
-                      <li key={link.href}>
-                        <motion.a
-                          href={link.href}
-                          onClick={handleLinkClick}
-                          aria-current={isCurrent ? 'page' : undefined}
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ type: 'spring', stiffness: 180, damping: 22, delay: index * 0.05 }}
-                          className={`flex min-h-12 items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium transition-colors ${
-                            isCurrent
-                              ? 'bg-ivory text-forest'
-                              : 'text-charcoal hover:bg-ivory'
-                          }`}
-                        >
-                          <span>{link.label}</span>
-                          {isCurrent && (
-                            <span
-                              className="h-2 w-2 rounded-full bg-teal"
-                              aria-hidden="true"
-                            />
-                          )}
-                        </motion.a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
+          <nav aria-label="Mobile" className="mt-4">
+            <ul className="space-y-1">
+              {NAV_LINKS.map((link, index) => {
+                const isCurrent = `#${activeSection}` === link.href;
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={handleLinkClick}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      tabIndex={mobileOpen ? 0 : -1}
+                      style={{ transitionDelay: mobileOpen ? `${index * 45}ms` : '0ms' }}
+                      className={`flex min-h-12 items-center justify-between rounded-xl px-3.5 py-2.5 text-base font-medium transition-[opacity,transform,background-color,color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                        mobileOpen ? 'translate-x-0 opacity-100' : 'translate-x-2 opacity-0'
+                      } ${
+                        isCurrent
+                          ? 'bg-ivory text-forest'
+                          : 'text-charcoal hover:bg-ivory'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      {isCurrent && (
+                        <span
+                          className="h-2 w-2 rounded-full bg-teal"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-              <div className="mt-5 space-y-2.5 border-t border-border-subtle pt-5">
-                <a
-                  href="#appointment"
-                  onClick={handleLinkClick}
-                  className="flex min-h-12 w-full items-center justify-center rounded-full bg-teal px-5 py-3 text-base font-medium text-cream transition-colors hover:bg-forest"
-                >
-                  Book Appointment
-                </a>
+          <div className="mt-5 space-y-2.5 border-t border-border-subtle pt-5">
+            <a
+              href="#appointment"
+              onClick={handleLinkClick}
+              className="flex min-h-12 w-full items-center justify-center rounded-full bg-teal px-5 py-3 text-base font-medium text-cream transition-colors hover:bg-forest"
+            >
+              Book Appointment
+            </a>
 
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <a
-                    href={getWhatsAppHref(WHATSAPP_MESSAGES.general)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-subtle bg-ivory px-4 py-2.5 text-sm font-medium text-charcoal transition-colors hover:border-teal/50"
-                  >
-                    <MessageCircle
-                      className="h-4 w-4 text-teal"
-                      aria-hidden="true"
-                    />
-                    <span>WhatsApp Clinic</span>
-                  </a>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <a
+                href={getWhatsAppHref(WHATSAPP_MESSAGES.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-subtle bg-ivory px-4 py-2.5 text-sm font-medium text-charcoal transition-colors hover:border-teal/50"
+              >
+                <MessageCircle
+                  className="h-4 w-4 text-teal"
+                  aria-hidden="true"
+                />
+                <span>WhatsApp Clinic</span>
+              </a>
 
-                  <a
-                    href={getTelHref()}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-subtle bg-cream px-4 py-2.5 text-sm font-medium text-charcoal transition-colors hover:bg-ivory"
-                  >
-                    <Phone className="h-4 w-4 text-teal" aria-hidden="true" />
-                    <span>{CLINIC_CONFIG.phone}</span>
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+              <a
+                href={getTelHref()}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-subtle bg-cream px-4 py-2.5 text-sm font-medium text-charcoal transition-colors hover:bg-ivory"
+              >
+                <Phone className="h-4 w-4 text-teal" aria-hidden="true" />
+                <span>{CLINIC_CONFIG.phone}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </>
     </header>
   );
 }

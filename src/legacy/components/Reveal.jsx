@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { loadAnimations } from '../utils/loadAnimations';
 
-export function Reveal({ children, className = '', delay = 0 }) {
+export function Reveal({ as: Element = 'div', children, className = '', delay = 0 }) {
   const revealRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -54,8 +54,8 @@ export function Reveal({ children, className = '', delay = 0 }) {
   }, [delay]);
 
   return (
-    <div ref={revealRef} className={className}>
+    <Element ref={revealRef} className={className}>
       {children}
-    </div>
+    </Element>
   );
 }

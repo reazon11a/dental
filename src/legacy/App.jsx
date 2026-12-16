@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
 import { AppointmentSection } from './components/AppointmentSection';
 import { ContactSection } from './components/ContactSection';
@@ -46,28 +45,26 @@ export function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-cream text-charcoal">
-        <Navbar activeSection={activeSection} />
+    <div className="min-h-screen bg-cream text-charcoal">
+      <Navbar activeSection={activeSection} />
 
-        <main id="main-content" tabIndex={-1}>
-          <HeroSection />
-          <TrustStrip />
-          <AboutSection />
-          <TreatmentsSection onSelectTreatment={setSelectedTreatment} />
-          <WhyChooseUsSection />
-          <LocalSearchSection />
-          <AppointmentSection
-            selectedTreatment={selectedTreatment}
-            onTreatmentChange={setSelectedTreatment}
-          />
-          <ContactSection />
-        </main>
+      <main id="main-content" tabIndex={-1}>
+        <HeroSection />
+        <TrustStrip />
+        <AboutSection />
+        <TreatmentsSection onSelectTreatment={setSelectedTreatment} />
+        <WhyChooseUsSection />
+        <LocalSearchSection />
+        <AppointmentSection
+          selectedTreatment={selectedTreatment}
+          onTreatmentChange={setSelectedTreatment}
+        />
+        <ContactSection />
+      </main>
 
-        <Footer onSelectTreatment={setSelectedTreatment} />
-        <FloatingActions />
-      </div>
-    </MotionConfig>
+      <Footer onSelectTreatment={setSelectedTreatment} />
+      <FloatingActions />
+    </div>
   );
 }
 

@@ -19,6 +19,12 @@ export function ThreeTooth() {
   useLayoutEffect(() => {
     const container = containerRef.current;
     if (!container) return undefined;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(max-width: 767px)').matches
+    ) {
+      return undefined;
+    }
 
     let cancelled = false;
     let cleanupScene = () => {};
@@ -37,7 +43,6 @@ export function ThreeTooth() {
       ]);
       if (cancelled) return;
 
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
       camera.position.z = 4;
@@ -110,7 +115,6 @@ export function ThreeTooth() {
       resize();
 
       const animationContext = gsap.context(() => {
-        if (reducedMotion) return;
         gsap.to(tooth.rotation, {
           y: 0.22,
           z: 0.08,
@@ -133,7 +137,7 @@ export function ThreeTooth() {
         if (entry.isIntersecting === isVisible) return;
         isVisible = entry.isIntersecting;
         if (isVisible) {
-          if (!reducedMotion) gsap.ticker.add(renderWhileVisible);
+          gsap.ticker.add(renderWhileVisible);
           draw();
         } else {
           gsap.ticker.remove(renderWhileVisible);
